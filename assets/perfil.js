@@ -512,13 +512,7 @@ async function loadWeeklyFollowup(owner){
   const vals=[['active_days','Días activos'],['readings','Lecturas'],['units','Unidades'],['exams','Exámenes'],['average_exam_score','Media de nota'],['mock_tests','Simulacros'],['diagnostics','Diagnósticos']];
   for(const [key,label] of vals){if(r[key]===undefined||r[key]===null)continue;const m=make('div',undefined,'ee-followup-metric');m.append(make('strong',key==='average_exam_score'?r[key]+'%':String(r[key])),make('span',label));metrics.append(m)}
   card.append(metrics);
-  if(r.analysis)card.append(make('p',r.analysis,'ee-followup-analysis'));
-  for(const [label,key] of [['Puntos fuertes','strengths'],['A mejorar','focus']]){
-   if(!Array.isArray(r[key])||!r[key].length)continue;
-   const section=make('div',undefined,'ee-followup-detail'),h=make('strong',label),ul=make('ul');
-   r[key].forEach(x=>ul.append(make('li',x)));section.append(h,ul);card.append(section);
-  }
-  if(r.next_week){const goal=make('p',undefined,'ee-followup-goal');goal.append(make('strong','Objetivo siguiente: '),document.createTextNode(r.next_week));card.append(goal)}
+  const link=make('a','Ver informe completo →','ee-followup-goal');link.href='/informe-semanal.html?semana='+encodeURIComponent(row.semana_inicio);card.append(link);
   weeklyList.append(card);
  }
  if(data.length)profilePaginate(weeklyList,[...weeklyList.children],4);
