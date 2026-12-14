@@ -13,7 +13,9 @@ permalink: /mi-vocabulario.html
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
 <script src="/supabase-config.js?v=20261029-2" defer></script>
 <script src="/assets/navigation.js?v=20261030-menu-blue-4" defer></script>
-<script src="/assets/mi-vocabulario.js?v=20261214-personal-1" defer></script>
+<link rel="stylesheet" href="/assets/ee-pronunciation.css?v=20261214-1">
+<script src="/assets/ee-pronunciation.js?v=20261214-1" defer></script>
+<script src="/assets/mi-vocabulario.js?v=20261214-voice-1" defer></script>
 </head><body class="ee-site ee-vocabulario">{% include header.html %}
 <main class="container">
 <section class="hero ee-vocab-hero"><div class="hero-copy"><span class="eyebrow">✦ Easy English · Repaso inteligente</span>
@@ -53,7 +55,7 @@ permalink: /mi-vocabulario.html
 <div class="ee-vocab-card-meta"><span id="vocab-position"></span><span id="vocab-level"></span></div>
 <p class="ee-vocab-question">¿Cómo se traduce?</p><h2 id="vocab-front"></h2>
 <fieldset id="vocab-options" class="ee-vocab-options" aria-label="Elige una de las tres traducciones"><legend class="ee-vocab-options-label">Selecciona una respuesta</legend><div id="vocab-option-list" class="ee-vocab-option-list"></div></fieldset>
-<div id="vocab-answer" class="ee-vocab-feedback" role="status" aria-live="polite" hidden><p id="vocab-result"></p><h3 id="vocab-back"></h3><p id="vocab-example"></p></div>
+<div id="vocab-answer" class="ee-vocab-feedback" role="status" aria-live="polite" hidden><p id="vocab-result"></p><h3 id="vocab-back"></h3><p id="vocab-example"></p><div id="vocabPronunciation"></div></div>
 <button id="vocab-next" class="ee-vocab-next" type="button" hidden>Siguiente palabra →</button>
 </section><p id="vocab-complete" class="ee-vocab-complete" hidden>¡Has terminado las tarjetas disponibles! Vuelve cuando toque el próximo repaso.</p>
 </section></main>{% include footer.html %}

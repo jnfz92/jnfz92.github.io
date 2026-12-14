@@ -49,6 +49,8 @@ function showCard(){
  $('vocab-example').textContent=item.example||'';
  $('vocab-result').textContent='';
  $('vocab-answer').hidden=true;
+ $('vocabPronunciation').replaceChildren();
+ if(window.eePronunciation)$('vocabPronunciation').append(window.eePronunciation.controls(()=>item.en,item.example?()=>item.example:null));
  $('vocab-next').hidden=true;
  const list=$('vocab-option-list');
  list.replaceChildren();

@@ -18,6 +18,7 @@ function render(){
   const es=document.createElement('p');es.className='vocab-es';es.textContent=v.traduccion_es;
   const ex=document.createElement('p');ex.className='vocab-example';ex.textContent=v.ejemplo_en||'';
   card.append(header,es,ex);
+  if(window.eePronunciation)card.append(window.eePronunciation.controls(()=>v.termino_en,v.ejemplo_en?()=>v.ejemplo_en:null));
   fragment.append(card);
  }
  grid.replaceChildren(fragment);

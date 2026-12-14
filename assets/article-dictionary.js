@@ -14,7 +14,9 @@ window.eeArticleDictionary={mount(main,db,slug){
  const transLabel=make('label','Traducción al español'),trans=make('input');trans.id='ee-dict-translation';trans.maxLength=400;transLabel.htmlFor=trans.id;
  const exampleLabel=make('label','Ejemplo en inglés (opcional)'),example=make('textarea');example.id='ee-dict-example';example.maxLength=700;example.rows=2;exampleLabel.htmlFor=example.id;
  const meta=make('p'),save=make('button','Guardar en mi vocabulario');save.type='button';const more=make('a','Buscar en toda la academia →');more.href='/#buscador';
- details.append(meta,transLabel,trans,exampleLabel,example,save,more);
+ details.append(meta,transLabel,trans,exampleLabel,example);
+ if(window.eePronunciation)details.append(window.eePronunciation.controls(()=>term.value,()=>example.value));
+ details.append(save,more);
  panel.append(heading,hint,form,status,details);main.prepend(panel);
  let selected='',revision=0,cache=null;
  const remember=()=>{const s=window.getSelection();if(!s||!s.rangeCount||!main.contains(s.anchorNode)||!main.contains(s.focusNode)||panel.contains(s.anchorNode)||panel.contains(s.focusNode))return;const v=s.toString().trim();if(v&&v.length<=160)selected=v};
