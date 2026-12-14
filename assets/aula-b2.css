@@ -15,3 +15,10 @@ body.ee-aula{background:#f4f7fc;color:#1d2c45}.aula-wrap{max-width:1050px;margin
 .ee-aula #today .aula-actions{margin-top:18px}
 .ee-aula #today .aula-today-controls :focus-visible,.ee-aula #today .aula-task :focus-visible{outline:3px solid var(--ee-green);outline-offset:3px}
 @media(max-width:480px){.ee-aula #today .aula-today-summary{gap:6px}.ee-aula #today .aula-today-summary>div{padding:10px 7px}.ee-aula #today .aula-today-summary span{font-size:12px}.ee-aula #today .aula-task a{margin-left:30px}.ee-aula #today .aula-heading{flex-wrap:wrap}.ee-aula #today .aula-actions>*{flex:1 1 140px;text-align:center}}
+
+.ee-aula #cambridge-progress{scroll-margin-top:100px}
+.ee-aula #cambridgeSkills .aula-task{display:block}
+.ee-aula .cambridge-skill-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ee-aula .cambridge-skill-head strong{color:var(--ee-ink)}
+.ee-aula #cambridgeSkills .aula-meter{height:9px;margin:8px 0}
+.ee-aula #cambridgeSkills p{margin:6px 0;font-size:13px;color:var(--ee-muted)}
