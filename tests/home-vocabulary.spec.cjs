@@ -6,12 +6,13 @@ test('Inicio busca vocabulario público en inglés y español sin distinguir til
  {id:2,termino_en:'airport',traduccion_es:'aeródromo',categoria:'Travel',ejemplo_en:'At the airport.',nivel:'B2'}
  ],headers:{'access-control-allow-origin':'*'}}));
  await page.goto('/index.html');
+ await page.locator('#homeSearchType').selectOption('word');
  const input=page.getByRole('searchbox',{name:'Palabra o expresión'});
  await input.fill('GET UP');
  const list=page.locator('#homeVocabResults');
  await expect(list).toContainText('levantarse');
  await expect(list).toContainText('I get up early.');
- await expect(list.getByRole('link')).toHaveAttribute('href','/leer.html?slug=get-phrasal-verbs');
+ await expect(list.getByRole('link',{name:'get up',exact:true})).toHaveAttribute('href','/leer.html?slug=get-phrasal-verbs');
  await input.fill('aerodromo');
  await expect(list).toContainText('airport');
  await expect(list).not.toContainText('get up');
