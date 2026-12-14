@@ -36,18 +36,50 @@
 .ee-apk-showcase-download[data-install-pwa]:disabled{opacity:.7;cursor:default}
 #descargar-app{scroll-margin-top:95px}
 </style>
-<link rel="stylesheet" href="/assets/home-vocabulary.css?v=20261214-2">
+<link rel="stylesheet" href="/assets/home-vocabulary.css?v=20261214-3">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
 <script src="/supabase-config.js" defer></script>
-<script src="/assets/home-vocabulary.js?v=20261214-2" defer></script>
+<script src="/assets/home-vocabulary.js?v=20261214-3" defer></script>
 </head>
 <body class="ee-site ee-home ee-marketing">
 {% include header.html %}
 <main class="ee-landing" id="contenido">
- <section class="ee-landing-hero" aria-labelledby="mainHeading">
+ <section class="ee-home-vocab ee-home-search-hero" id="buscador" aria-labelledby="homeVocabHeading">
+   <div class="ee-home-search-intro">
+     <span class="ee-mini-kicker">Easy English · Buscador universal</span>
+     <h1 id="homeVocabHeading">¿Qué quieres aprender hoy?</h1>
+     <p>Busca cualquier palabra, expresión o tema de inglés en los recursos de nuestra academia. En inglés o en español.</p>
+   </div>
+   <form id="homeSearchForm" role="search" aria-label="Buscar en Easy English">
+     <label for="homeVocabSearch">Palabra o expresión</label>
+     <div class="ee-home-search-row">
+       <svg class="ee-home-search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+       <input id="homeVocabSearch" type="search" placeholder="Ej.: pick up, essay, viajar…" autocomplete="off" aria-describedby="homeVocabStatus">
+       <button type="submit" class="ee-home-search-submit">Buscar</button>
+     </div>
+     <div class="ee-home-search-options">
+       <label for="homeSearchType">Buscar en</label>
+       <select id="homeSearchType"><option value="all">Todo Easy English</option><option value="word">Vocabulario</option><option value="article">Artículos y lecciones</option><option value="resource">Curso y recursos</option><option value="movie">Frases de películas</option></select>
+     </div>
+     <div class="ee-home-search-examples" aria-label="Ejemplos de búsqueda">
+       <span>Prueba con:</span>
+       <button type="button" class="chip" data-search-example="phrasal verbs">Phrasal verbs</button>
+       <button type="button" class="chip" data-search-example="present perfect">Present perfect</button>
+       <button type="button" class="chip" data-search-example="essay">Essay</button>
+       <button type="button" class="chip" data-search-example="word formation">Word formation</button>
+     </div>
+   </form>
+   <p id="homeVocabStatus" role="status" aria-live="polite">Escribe al menos dos caracteres para buscar.</p>
+   <ul id="homeVocabResults" class="ee-home-vocab-results" aria-label="Resultados de búsqueda"></ul>
+   <button id="homeSearchMore" type="button" hidden>Mostrar más resultados</button>
+   <p id="homeVocabAccount" hidden><a href="/login.html">Inicia sesión</a> para incluir las tarjetas de repaso y las lecciones a las que tienes acceso.</p>
+   <a class="ee-inline-link" href="/vocabulario.html">Ver vocabulario completo →</a>
+   <noscript><p>Activa JavaScript para buscar el vocabulario.</p></noscript>
+ </section>
+ <section class="ee-landing-hero ee-course-intro-secondary" aria-labelledby="mainHeading">
    <div>
      <span class="ee-landing-kicker">Tu academia digital de inglés</span>
-     <h1 id="mainHeading">El B2 se aprende mejor <em>con un camino claro.</em></h1>
+     <h2 id="mainHeading">El B2 se aprende mejor <em>con un camino claro.</em></h2>
      <p class="ee-landing-intro">Deja de saltar entre apuntes. Sigue una ruta de 44 unidades con gramática, vocabulario, ejemplos bilingües y práctica para avanzar de forma organizada.</p>
      <div class="ee-action-row">
        <a class="ee-action-main" href="/curso.html">Explorar el curso B2 <span aria-hidden="true">↗</span></a>
@@ -88,21 +120,7 @@
      </div>
    </div>
  </section>
- <section class="ee-home-vocab" aria-labelledby="homeVocabHeading">
-   <span class="ee-mini-kicker">Buscador global · Easy English</span>
-   <h2 id="homeVocabHeading">Busca en todo Easy English.</h2>
-   <p>Encuentra palabras, traducciones, artículos, unidades B2, ejercicios y frases de películas en inglés o español.</p>
-   <label for="homeVocabSearch">Palabra o expresión</label>
-   <input id="homeVocabSearch" type="search" placeholder="Ej.: pick up, essay, viajar, present perfect…" autocomplete="off" aria-describedby="homeVocabStatus">
-   <label for="homeSearchType">Buscar en</label>
-   <select id="homeSearchType"><option value="all">Todo Easy English</option><option value="word">Vocabulario</option><option value="article">Artículos y lecciones</option><option value="resource">Curso y recursos</option><option value="movie">Frases de películas</option></select>
-   <p id="homeVocabStatus" role="status" aria-live="polite">Escribe al menos dos caracteres para buscar.</p>
-   <ul id="homeVocabResults" class="ee-home-vocab-results" aria-label="Resultados de búsqueda"></ul>
-   <button id="homeSearchMore" type="button" hidden>Mostrar más resultados</button>
-   <p id="homeVocabAccount" hidden><a href="/login.html">Inicia sesión</a> para incluir las tarjetas de repaso y las lecciones a las que tienes acceso.</p>
-   <a class="ee-inline-link" href="/vocabulario.html">Ver vocabulario completo →</a>
-   <noscript><p>Activa JavaScript para buscar el vocabulario.</p></noscript>
- </section>
+
  <section class="ee-home-continue" aria-labelledby="continueHeading">
   <div><span class="ee-mini-kicker">TU PRÓXIMO PASO</span>
     <h2 id="continueHeading">Continúa aprendiendo hoy.</h2>

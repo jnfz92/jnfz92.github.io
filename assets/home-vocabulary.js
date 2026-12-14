@@ -169,6 +169,13 @@ function search(){
  timer=setTimeout(()=>{void loadMovies(ticket)},300);
 }
 input.addEventListener('input',search);type.addEventListener('change',search);
+const form=$('homeSearchForm');
+if(form){
+ form.addEventListener('submit',event=>{event.preventDefault();search()});
+ form.querySelectorAll('[data-search-example]').forEach(button=>button.addEventListener('click',()=>{
+  input.value=button.dataset.searchExample;type.value='all';search();input.focus();
+ }));
+}
 more.addEventListener('click',()=>{shown+=PAGE;if(movieLoaded<movieTotal&&(type.value==='all'||type.value==='movie'))void loadMovies(searchRevision,movieLoaded);render()});
 function resetAccess(){
  indexRevision++;indexReady=false;indexPromise=null;docs=[...tools];loading=false;errors=[];guest=false;search();

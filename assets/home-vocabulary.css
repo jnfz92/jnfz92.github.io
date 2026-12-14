@@ -19,3 +19,33 @@
 .ee-home .ee-home-vocab-results h3 a{font-size:inherit;margin:0}
 .ee-home .ee-home-vocab-results mark{background:var(--ee-lime);color:var(--ee-ink);border-radius:3px}
 .ee-home #homeSearchMore{margin:8px 0 14px}
+
+/* Portada: el buscador universal precede a la presentación del curso. */
+.ee-site.ee-home .ee-landing .ee-home-search-hero{margin:0 0 24px;padding:clamp(22px,5vw,56px) clamp(16px,5vw,48px);border-radius:clamp(18px,3vw,30px);background:var(--ee-surface,var(--ee-white,#fff));border:1px solid var(--ee-line);box-shadow:var(--ee-shadow,none)}
+.ee-site.ee-home .ee-home-search-intro{text-align:center;max-width:820px;margin:0 auto 24px}
+.ee-site.ee-home .ee-landing .ee-home-search-intro h1{color:var(--ee-ink)!important;font-size:clamp(32px,5.5vw,58px);line-height:1.1;letter-spacing:-.055em;max-width:none;margin:12px 0}
+.ee-home .ee-home-search-intro p{color:var(--ee-muted);font-size:clamp(15px,2vw,18px);line-height:1.6;margin:0 auto;max-width:650px}
+.ee-home #homeSearchForm{width:100%;max-width:820px;margin:0 auto}
+.ee-home .ee-home-search-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 7px 7px 16px;border:1px solid var(--ee-green);border-radius:18px;background:var(--ee-surface,var(--ee-white,#fff))}
+.ee-home .ee-home-search-row:focus-within{outline:3px solid var(--ee-green);outline-offset:3px}
+.ee-home .ee-home-search-icon{color:var(--ee-green);flex-shrink:0}
+.ee-site.ee-home .ee-home-search-row #homeVocabSearch{border:0!important;box-shadow:none!important;outline:none!important;padding:10px 2px;min-width:0;min-height:48px;font-size:clamp(16px,2.2vw,19px);background:transparent}
+.ee-site.ee-home .ee-home-search-row .ee-home-search-submit{white-space:nowrap;min-height:48px;margin:0;padding:12px 23px;font-weight:800}
+.ee-home .ee-home-search-options,.ee-home .ee-home-search-examples{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:14px 0}
+.ee-home .ee-home-search-options label{margin:0}
+.ee-home .ee-home-search-options select{flex:1 1 170px;min-width:0;max-width:290px;width:auto}
+.ee-home .ee-home-search-examples>span{font-size:13px;color:var(--ee-muted);font-weight:700}
+.ee-site.ee-home .ee-home-search-examples .chip{background:var(--ee-bg);border:1px solid var(--ee-line);color:var(--ee-green);min-height:38px;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700}
+.ee-site.ee-home .ee-home-search-examples .chip:hover{background:var(--ee-lime);color:var(--ee-ink)}
+.ee-home .ee-home-search-hero>#homeVocabStatus,.ee-home .ee-home-search-hero>#homeVocabAccount,.ee-home .ee-home-search-hero>.ee-inline-link,.ee-home .ee-home-search-hero>.ee-home-vocab-results{max-width:820px;margin-left:auto;margin-right:auto}
+.ee-home .ee-home-search-hero>.ee-inline-link{display:block;white-space:normal}
+.ee-home .ee-home-search-hero>.ee-home-vocab-results li{background:var(--ee-surface,var(--ee-white,#fff))}
+.ee-site.ee-home .ee-landing .ee-course-intro-secondary{min-height:0}
+.ee-site.ee-home .ee-landing .ee-course-intro-secondary #mainHeading{font-size:clamp(30px,4.2vw,50px);line-height:1.1;letter-spacing:-.055em;color:#fff!important;margin:18px 0}
+.ee-home .ee-course-intro-secondary #mainHeading em{font-style:normal;color:var(--ee-lime)}
+@media(max-width:480px){
+ .ee-home .ee-home-search-row{grid-template-columns:auto minmax(0,1fr);padding:8px 10px;gap:7px}
+ .ee-site.ee-home .ee-home-search-row .ee-home-search-submit{grid-column:1/-1;width:100%}
+ .ee-home .ee-home-search-icon{width:20px;height:20px}
+ .ee-home .ee-home-search-options select{max-width:100%}
+}
