@@ -3,7 +3,7 @@
  const privatePages=new Set([
   'perfil.html','aula-b2.html','examenes.html','practicar.html','repasar-leidos.html',
   'categorias-repaso.html','mi-vocabulario.html','comunidad.html','mensajes.html',
-  'historial-bitacora.html','constancia-b2.html','administracion.html','clave-openai.html'
+  'historial-bitacora.html','constancia-b2.html','administracion.html','clave-openai.html','informe-semanal.html'
  ]);
  const page=location.pathname.split('/').pop();
  if(!privatePages.has(page)&&!location.pathname.startsWith('/dashboard/'))return;

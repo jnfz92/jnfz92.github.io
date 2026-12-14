@@ -1,6 +1,6 @@
 /* Easy English · caché ligero de páginas y recursos públicos.
  * No se interceptan solicitudes a Supabase ni contenidos privados. */
-const CACHE = 'easy-english-public-v2';
+const CACHE = 'easy-english-public-v2-20261214';
 const SHELL = ['/', '/index.html', '/curso.html', '/articulos.html', '/first-certificate.html', '/favicon.svg',
   '/assets/site.css', '/assets/navigation.css', '/assets/navigation.js','/assets/first-certificate.css'];
 self.addEventListener('install', event => {
@@ -23,7 +23,7 @@ self.addEventListener('fetch', event => {
     '/perfil.html','/aula-b2.html','/examenes.html','/practicar.html','/repasar-leidos.html',
     '/categorias-repaso.html','/mi-vocabulario.html','/comunidad.html','/mensajes.html',
     '/historial-bitacora.html','/constancia-b2.html','/administracion.html',
-    '/clave-openai.html','/login.html','/registro.html'
+    '/clave-openai.html','/informe-semanal.html','/login.html','/registro.html'
   ]);
   if (url.origin !== self.location.origin || url.pathname.startsWith('/api/') ||
       url.pathname.startsWith('/auth/') || url.pathname.startsWith('/dashboard/') || privateRoutes.has(url.pathname)) return;
