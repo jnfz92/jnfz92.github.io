@@ -22,3 +22,5 @@ body.ee-aula{background:#f4f7fc;color:#1d2c45}.aula-wrap{max-width:1050px;margin
 .ee-aula .cambridge-skill-head strong{color:var(--ee-ink)}
 .ee-aula #cambridgeSkills .aula-meter{height:9px;margin:8px 0}
 .ee-aula #cambridgeSkills p{margin:6px 0;font-size:13px;color:var(--ee-muted)}
+
+.ee-aula #tutor{scroll-margin-top:100px}.ee-aula #tutor textarea{display:block;box-sizing:border-box;width:100%;max-width:100%;min-height:100px;margin:8px 0;padding:12px;border:1px solid var(--ee-line);border-radius:10px}.ee-aula #tutor label{font-weight:700}.ee-aula #tutorAnswer{overflow-wrap:anywhere}
