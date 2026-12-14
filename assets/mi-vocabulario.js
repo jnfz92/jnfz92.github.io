@@ -78,7 +78,38 @@ function chooseAnswer(button){
  $('vocab-next').hidden=false;
  $('vocab-next').focus();
 }
-async function refresh(){status('Cargando tus tarjetas…');const [a,b,c]=await Promise.all([db.from('vocabulario_preferencias').select('*').eq('user_id',user.id).maybeSingle(),db.from('vocabulario_progreso').select('*').eq('user_id',user.id),db.from('vocabulario_items').select('id,en,es,example,level').limit(1000)]);for(const r of [a,b,c])if(r.error)throw r.error;settings=validate(a.data||{});progress=b.data||[];const form=$('vocab-settings-form');form.querySelector('#vocab-count').value=settings.new_per_day;form.querySelector('#vocab-priority').value=settings.priority;form.querySelector('#vocab-direction').value=settings.direction;form.querySelectorAll('[name=vocab-level]').forEach(el=>{el.checked=settings.levels.includes(el.value)});const byId=new Map(progress.map(p=>[p.item_id,p]));const vocab=(c.data||[]).filter(x=>settings.levels.includes(x.level));vocabulary=vocab;const due=vocab.filter(x=>{const p=byId.get(x.id);return p&&p.next_review_at<=new Date().toISOString()}).sort((x,y)=>byId.get(x.id).next_review_at.localeCompare(byId.get(y.id).next_review_at));const seenToday=progress.filter(p=>p.first_seen_day===today()).length;const allowance=Math.max(0,settings.new_per_day-seenToday);const fresh=vocab.filter(x=>!byId.has(x.id)).sort((a,b)=>Number(b.level===settings.priority)-Number(a.level===settings.priority)).slice(0,allowance);queue=[...due,...fresh];position=0;$('vocab-due').textContent=due.length;$('vocab-new').textContent=fresh.length;$('vocab-learned').textContent=progress.length;$('vocab-start').disabled=!queue.length||new Set(vocab.map(x=>String(x.es).trim().toLowerCase())).size<3||new Set(vocab.map(x=>String(x.en).trim().toLowerCase())).size<3;$('vocab-card').hidden=true;$('vocab-complete').hidden=!!queue.length;status($('vocab-start').disabled&&queue.length?'Se necesitan al menos tres traducciones diferentes para ofrecer las tres opciones.':queue.length?'Hay '+queue.length+' preguntas de tres opciones disponibles.':'Todo al día. ¡Buen trabajo!')}
+async function pages(make,key){
+ const all=[];for(let offset=0;;offset+=100){const r=await make().order(key).range(offset,offset+99);if(r.error)throw r.error;all.push(...(r.data||[]));if((r.data||[]).length<100)return all}
+}
+async function refresh(){
+ status('Cargando tus tarjetas…');
+ const id=user.id;
+ const [a,b,c,d]=await Promise.all([
+ db.from('vocabulario_preferencias').select('*').eq('user_id',id).maybeSingle(),
+ pages(()=>db.from('vocabulario_progreso').select('*').eq('user_id',id),'item_id'),
+ pages(()=>db.from('vocabulario_items').select('id,en,es,example,level'),'id'),
+ pages(()=>db.from('vocabulario_personal').select('term_key,en,es,example,article_slug,streak,last_grade,next_review_at,first_seen_day').eq('user_id',id),'term_key')
+ ]);
+ if(a.error)throw a.error;if(user?.id!==id)return;
+ settings=validate(a.data||{});
+ const personal=d.map(x=>({...x,id:'personal:'+x.term_key,level:'Personal',personal:true}));
+ progress=b.concat(personal.map(x=>({...x,item_id:x.id})));
+ const form=$('vocab-settings-form');
+ form.querySelector('#vocab-count').value=settings.new_per_day;form.querySelector('#vocab-priority').value=settings.priority;form.querySelector('#vocab-direction').value=settings.direction;form.querySelectorAll('[name=vocab-level]').forEach(el=>{el.checked=settings.levels.includes(el.value)});
+ const byId=new Map(progress.map(p=>[p.item_id,p]));
+ const vocab=c.filter(x=>settings.levels.includes(x.level)).concat(personal);
+ vocabulary=vocab;
+ const now=new Date().toISOString();
+ const due=vocab.filter(x=>{const p=byId.get(x.id);return p&&p.next_review_at<=now}).sort((x,y)=>byId.get(x.id).next_review_at.localeCompare(byId.get(y.id).next_review_at));
+ const seenToday=progress.filter(p=>p.first_seen_day===today()).length,allowance=Math.max(0,settings.new_per_day-seenToday);
+ const fresh=vocab.filter(x=>!byId.has(x.id)).sort((a,b)=>Number(b.level===settings.priority)-Number(a.level===settings.priority)).slice(0,allowance);
+ queue=[...due,...fresh];position=0;
+ $('vocab-due').textContent=due.length;$('vocab-new').textContent=fresh.length;$('vocab-learned').textContent=progress.filter(p=>p.first_seen_day).length;
+ $('vocab-personal-count').textContent=personal.length;
+ $('vocab-start').disabled=!queue.length||new Set(vocab.map(x=>String(x.es).trim().toLowerCase())).size<3||new Set(vocab.map(x=>String(x.en).trim().toLowerCase())).size<3;
+ $('vocab-card').hidden=true;$('vocab-complete').hidden=!!queue.length;
+ status($('vocab-start').disabled&&queue.length?'Se necesitan al menos tres traducciones diferentes para ofrecer las tres opciones.':queue.length?'Hay '+queue.length+' preguntas disponibles, incluidas tus tarjetas guardadas.':'Todo al día. ¡Buen trabajo!');
+}
 async function rate(grade){
  if(saving||!answered||position>=queue.length)return;
  saving=true;
@@ -90,7 +121,7 @@ async function rate(grade){
  const payload={user_id:user.id,item_id:card.id,streak,next_review_at:next,last_grade:grade,first_seen_day:old?.first_seen_day||today()};
  $('vocab-next').disabled=true;
  let result;
- try{result=await db.from('vocabulario_progreso').upsert(payload,{onConflict:'user_id,item_id'});}
+ try{result=card.personal?await db.from('vocabulario_personal').update({streak,next_review_at:next,last_grade:grade,first_seen_day:payload.first_seen_day}).eq('user_id',user.id).eq('term_key',card.term_key):await db.from('vocabulario_progreso').upsert(payload,{onConflict:'user_id,item_id'});}
  catch(e){result={error:e};}
  if(result.error){
   $('vocab-next').disabled=false;
@@ -130,5 +161,5 @@ async function init(){
  }
 }
 $('vocab-settings-form').addEventListener('submit',async e=>{e.preventDefault();const checked=[...document.querySelectorAll('[name=vocab-level]:checked')].map(x=>x.value);if(!checked.length){status('Selecciona al menos un nivel.');return}const value=validate({new_per_day:$('vocab-count').value,levels:checked,priority:$('vocab-priority').value,direction:$('vocab-direction').value});const result=await db.from('vocabulario_preferencias').upsert({user_id:user.id,...value},{onConflict:'user_id'});if(result.error){status('No se han guardado los ajustes: '+result.error.message);return}await refresh();status('Preferencias guardadas.')});
-$('vocab-start').addEventListener('click',showCard);$('vocab-reload').addEventListener('click',()=>refresh().catch(e=>status(e.message)));$('vocab-option-list').addEventListener('click',e=>chooseAnswer(e.target.closest('button.ee-vocab-option')));$('vocab-next').addEventListener('click',()=>{if(selectedGrade!==null)rate(selectedGrade)});init();
+$('vocab-start').addEventListener('click',showCard);$('vocab-reload').addEventListener('click',()=>refresh().catch(e=>status(e.message)));$('vocab-option-list').addEventListener('click',e=>chooseAnswer(e.target.closest('button.ee-vocab-option')));$('vocab-next').addEventListener('click',()=>{if(selectedGrade!==null)rate(selectedGrade)});if(db)db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){user=null;queue=[];progress=[];vocabulary=[];$('vocab-app').hidden=true;$('vocab-login').hidden=false;status('')}});init();
 })();

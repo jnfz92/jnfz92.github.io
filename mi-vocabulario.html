@@ -13,7 +13,7 @@ permalink: /mi-vocabulario.html
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
 <script src="/supabase-config.js?v=20261029-2" defer></script>
 <script src="/assets/navigation.js?v=20261030-menu-blue-4" defer></script>
-<script src="/assets/mi-vocabulario.js?v=20261104-session-wide-2" defer></script>
+<script src="/assets/mi-vocabulario.js?v=20261214-personal-1" defer></script>
 </head><body class="ee-site ee-vocabulario">{% include header.html %}
 <main class="container">
 <section class="hero ee-vocab-hero"><div class="hero-copy"><span class="eyebrow">✦ Easy English · Repaso inteligente</span>
@@ -48,7 +48,7 @@ permalink: /mi-vocabulario.html
 <label for="vocab-priority">Nivel prioritario</label><select id="vocab-priority"><option>A1</option><option>A2</option><option>B1</option><option selected>B2</option><option>C1</option></select>
 <label for="vocab-direction">Sentido de traducción</label><select id="vocab-direction"><option value="en-es">Inglés → Español</option><option value="es-en">Español → Inglés</option><option value="mixed">Alternar ambos</option></select>
 <button type="submit">Guardar preferencias</button></form></details>
-<div class="ee-vocab-actions"><button id="vocab-start" type="button">Comenzar repaso</button><button id="vocab-reload" type="button" class="ee-vocab-secondary">Actualizar sesión</button></div>
+<p>Tarjetas guardadas desde tus lecturas: <strong id="vocab-personal-count">0</strong>. Se incluyen en tu repaso cuando corresponde.</p><div class="ee-vocab-actions"><button id="vocab-start" type="button">Comenzar repaso</button><button id="vocab-reload" type="button" class="ee-vocab-secondary">Actualizar sesión</button></div>
 <section id="vocab-card" class="ee-vocab-card" aria-live="polite" hidden>
 <div class="ee-vocab-card-meta"><span id="vocab-position"></span><span id="vocab-level"></span></div>
 <p class="ee-vocab-question">¿Cómo se traduce?</p><h2 id="vocab-front"></h2>

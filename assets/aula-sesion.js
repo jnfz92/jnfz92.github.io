@@ -99,7 +99,7 @@ async function load(refreshCourse=false){
    count(db.from('preguntas_falladas').select('pregunta_id',{count:'exact',head:true}).eq('usuario_id',id).eq('dominada',false).lte('proximo_repaso',now)),
    count(db.from('preguntas_falladas').select('pregunta_id',{count:'exact',head:true}).eq('usuario_id',id).eq('dominada',false)),
    count(db.from('actividad_fallos').select('pregunta_id',{count:'exact',head:true}).eq('usuario_id',id).eq('dominada',false)),
-   count(db.from('vocabulario_progreso').select('item_id',{count:'exact',head:true}).eq('user_id',id).lte('next_review_at',now)),
+   Promise.all([count(db.from('vocabulario_progreso').select('item_id',{count:'exact',head:true}).eq('user_id',id).lte('next_review_at',now)),count(db.from('vocabulario_personal').select('term_key',{count:'exact',head:true}).eq('user_id',id).lte('next_review_at',now))]).then(([a,b])=>a===null||b===null?null:a+b),
    refreshCourse?db.from('progreso_curso').select('unidad_slug,estado').eq('usuario_id',id):Promise.resolve(null)
   ];
   const [session,due,classic,activities,vocab,progress]=await Promise.all(jobs);
