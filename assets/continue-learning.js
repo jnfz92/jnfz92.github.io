@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const button=document.getElementById('continueUnitLink');
+const button=document.getElementById('continueCourseLink');
 const description=document.getElementById('continueDescription');
 if(!button||!description)return;
 try{
@@ -10,6 +10,6 @@ try{
  if(!/^\/curso\.html#unidad-\d{2,3}$/.test(target))return;
  button.href=target;
  button.textContent='Volver a la unidad '+String(unit.numero).padStart(2,'0')+' →';
- description.textContent='Última unidad abierta en este navegador: '+String(unit.titulo||'B2').slice(0,90)+'. Continúa aquí o entra en Mi aula para consultar tu plan y tu progreso.';
+ description.textContent='Tu sesión personalizada reúne tareas y repasos pendientes. Última unidad abierta en este navegador: '+String(unit.titulo||'B2').slice(0,90)+'.';
 }catch(_){}
 })();

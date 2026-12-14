@@ -8,7 +8,7 @@ async function load(){
  $('planPriority').value=A.plan.prioridad;$('planTime').value=A.plan.hora_recordatorio?.slice(0,5)||'18:00';
  $('planReminder').checked=Boolean(A.plan.recordatorio_activo);
  document.querySelectorAll('[name=planDay]').forEach(x=>x.checked=A.plan.dias_semana.includes(Number(x.value)))
- }render()
+ }render();A.reloadToday()
 }
 function render(){
  const box=$('planSummary');box.replaceChildren();

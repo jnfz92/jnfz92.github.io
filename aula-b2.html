@@ -10,7 +10,7 @@ permalink: /aula-b2.html
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css?v=20261030-unified-blue-2">
 <link rel="stylesheet" href="/assets/navigation.css?v=20261030-menu-blue-3">
-<link rel="stylesheet" href="/assets/aula-b2.css?v=20261101-aula-1">
+<link rel="stylesheet" href="/assets/aula-b2.css?v=20261214-today-1">
 <script src="/assets/navigation.js?v=20261030-menu-blue-4" defer></script>
 <style>
 .ee-aula .aula-access-gate{min-height:55vh;display:flex;align-items:center;justify-content:center;padding:42px 18px 70px}
@@ -55,10 +55,24 @@ permalink: /aula-b2.html
 <p id="aulaStatus" class="aula-system" role="status" aria-live="polite">Comprobando tu sesión…</p>
 <section id="today" class="aula-card" aria-labelledby="todayTitle">
 <div class="aula-heading"><div><span class="aula-kicker">01 · TU RUTINA</span><h2 id="todayTitle">Mi sesión de hoy</h2></div><span id="todayDate" class="aula-pill"></span></div>
-<p class="aula-sub">Las tareas se adaptan a tu plan, a tus unidades pendientes y a los errores guardados. Puedes marcarlas al terminar.</p>
+<p class="aula-sub">Tu ruta de hoy combina las unidades pendientes, los errores por repasar y las tarjetas de vocabulario según tu plan y tu diagnóstico.</p>
+<div class="aula-today-controls">
+ <label for="todayMinutes">¿Cuánto tiempo tienes hoy?</label>
+ <select id="todayMinutes" disabled><option value="plan">Según mi plan</option><option value="10">10 min · exprés</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option></select>
+ <a class="aula-textlink" href="#plan">Editar mi plan →</a>
+</div>
+<div class="aula-today-summary" aria-label="Resumen de hoy">
+ <div><strong id="todayTime">—</strong><span>Tiempo previsto</span></div>
+ <div><strong id="todayErrors">—</strong><span>Errores pendientes</span></div>
+ <div><strong id="todayVocab">—</strong><span>Tarjetas a repasar</span></div>
+</div>
+<p id="todayFocus" class="aula-sub" aria-live="polite">Preparando tu sesión…</p>
 <div class="aula-meter" role="progressbar" aria-label="Progreso de la sesión" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="todayMeter"><span id="todayBar"></span></div>
-<p id="todayProgress" class="aula-tiny">Cargando tareas…</p><div id="todayTasks" class="aula-tasks"></div>
-<p id="todayMessage" class="aula-tiny" role="status"></p>
+<p id="todayProgress" class="aula-tiny" aria-live="polite">Cargando tareas…</p>
+<div id="todayTasks" class="aula-tasks"></div>
+<div class="aula-actions"><a id="todayStart" class="aula-button" href="#today" hidden>Empezar mi sesión →</a><button type="button" id="todayRefresh" class="aula-button secondary" disabled>Actualizar sesión</button></div>
+<p class="aula-tiny">Marca cada tarea cuando la termines. El tiempo es orientativo; cambiar la duración de hoy no modifica tu plan semanal.</p>
+<p id="todayMessage" class="aula-tiny" role="status" aria-live="polite"></p>
 </section>
 <section id="diagnostic" class="aula-card" aria-labelledby="diagnosticTitle">
 <span class="aula-kicker">02 · PUNTO DE PARTIDA</span><h2 id="diagnosticTitle">Examen diagnóstico orientativo</h2>
@@ -166,8 +180,8 @@ permalink: /aula-b2.html
 <script src="/supabase-config.js"></script>
 <script src="/assets/aula-b2.js?v=20261101-aula-2" defer></script>
 <script src="/assets/aula-diagnostico.js?v=20261101-aula-2" defer></script>
-<script src="/assets/aula-plan.js?v=20261101-aula-2" defer></script>
-<script src="/assets/aula-sesion.js?v=20261101-aula-2" defer></script>
+<script src="/assets/aula-plan.js?v=20261214-today-1" defer></script>
+<script src="/assets/aula-sesion.js?v=20261214-today-1" defer></script>
 <script src="/assets/aula-repaso.js?v=20261101-aula-2" defer></script>
 <script src="/assets/aula-listening.js?v=20261101-aula-2" defer></script>
 <script src="/assets/aula-simulacro.js?v=20261101-aula-draft-1" defer></script>
