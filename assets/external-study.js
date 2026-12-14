@@ -7,7 +7,7 @@ let revision=0,report='';
 function clear(){
  revision++;report='';root.hidden=true;
  for(const key of ['date','summary','plan','report','status'])el(key).textContent='';
- root.querySelector('details').open=false;
+ root.querySelectorAll('details').forEach(d=>d.open=false);
 }
 function parse(text){
  const first=text.split('\n')[0];
@@ -47,7 +47,7 @@ el('copy').addEventListener('click',async()=>{
  if(!report)return;
  const text='Continuamos mi preparación B2 desde esta sesión guardada en Easy English. Prioriza los errores y hazme una pregunta cada vez.\n\n'+report;
  try{await navigator.clipboard.writeText(text);el('status').textContent='Contexto copiado. Pégalo en ChatGPT para retomar la sesión.'}
- catch(e){root.querySelector('details').open=true;el('status').textContent='No se pudo copiar automáticamente. Selecciona y copia el informe abierto.'}
+ catch(e){el('report').closest('details').open=true;el('status').textContent='No se pudo copiar automáticamente. Selecciona y copia el informe abierto.'}
 });
 db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')clear();else if(event==='SIGNED_IN'||event==='USER_UPDATED')setTimeout(load,0)});
 window.addEventListener('easyenglish:bitacora-refresh',load);

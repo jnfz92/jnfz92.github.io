@@ -109,10 +109,10 @@ permalink: /perfil.html
 .ee-followup-empty p{max-width:650px;margin:0 auto;color:#61738e;font-size:14px;line-height:1.6}
 @media(max-width:650px){.ee-followup-principles,.ee-followup-history{grid-template-columns:1fr}.ee-followup-heading{align-items:flex-start}}
 </style>
-<link rel="stylesheet" href="/assets/external-study.css?v=20261214-1"><link rel="stylesheet" href="/assets/review-priority.css?v=20261214-1"></head>
+<link rel="stylesheet" href="/assets/external-study.css?v=20261214-1"><link rel="stylesheet" href="/assets/review-priority.css?v=20261214-1"><link rel="stylesheet" href="/assets/perfil-organizado.css?v=20261214-1"></head>
 <body class="ee-site ee-profile">
 {% include header.html %}<main class="container">
-<section class="hero"><span class="eyebrow">✦ TU ESPACIO DE APRENDIZAJE</span><h1>Mi espacio de aprendizaje</h1><p class="intro">Tu curso, tus objetivos y tus avances, sin distracciones.</p><div class="hero-actions"><a href="/aula-b2.html">📅 Mi sesión de hoy ↗</a><a href="/premium.html">✦ Easy English Premium ↗</a><a href="/mi-vocabulario.html">🧠 Mi vocabulario ↗</a><a href="practicar.html">✎ Hacer un examen ↗</a><a href="practicar.html#cuaderno-fallos">📘 Mi cuaderno de errores ↗</a><a href="#articlesTitle" id="continueLink" hidden>📚 Continuar aprendiendo ↓</a></div></section>
+<section class="hero ee-profile-intro"><span class="eyebrow">TU ESPACIO DE APRENDIZAJE</span><h1>Mi perfil</h1><p class="intro">Aprende, repasa y consulta tu evolución en un solo lugar.</p><div class="hero-actions"><a href="/aula-b2.html#today">Mi sesión de hoy →</a><a href="#articlesTitle" id="continueLink" hidden>Mis artículos →</a></div></section>
 <div class="auth-layout" id="authLayout" aria-label="Acceso y registro">
 <section class="panel auth-card account-panel" id="accountPanel" aria-labelledby="accountTitle">
 <p class="section-kicker">YA TENGO CUENTA</p><h2 id="accountTitle">Iniciar sesión</h2>
@@ -168,68 +168,37 @@ permalink: /perfil.html
 <button type="button" class="profile-tab" role="tab" id="profile-tab-cuenta" aria-controls="profile-panel-cuenta" aria-selected="false" tabindex="-1" data-profile-tab="cuenta">⚙️ Cuenta</button>
 </nav>
 <div class="profile-tab-panel" id="profile-panel-inicio" role="tabpanel" aria-labelledby="profile-tab-inicio" >
-<div class="profile-group-heading"><h2>Inicio</h2><p class="muted">Tu punto de partida</p></div>
-<section id="repaso-prioritario" class="panel ee-review-priority" data-review-priority hidden aria-labelledby="reviewPriorityTitle"><p class="section-kicker">PROFESOR DE ERRORES</p><h2 id="reviewPriorityTitle">Repaso prioritario</h2><p data-priority-status role="status" aria-live="polite" class="muted">Consultando tus errores…</p><p class="muted">Urgente: tres o más fallos pendientes o errores del mismo tema en dos días de práctica con ChatGPT. Prioridad alta: dos fallos. Los errores de examen se retiran al quedar dominados; los de ChatGPT requieren dos días posteriores de práctica sin fallos.</p><div data-priority-list></div><button type="button" class="secondary aula-button" data-priority-refresh>Actualizar prioridades</button></section>
-<section id="chatgpt-study" class="panel ee-external-study" data-chatgpt-study hidden aria-labelledby="chatgptStudyTitle">
-<p class="section-kicker">APRENDIZAJE FUERA DE LA ACADEMIA</p><h2 id="chatgptStudyTitle">Mi última sesión con ChatGPT</h2>
-<p data-study-date class="ee-study-date"></p><p data-study-summary></p>
-<h3>Próximo repaso</h3><p data-study-plan class="ee-study-plan"></p>
-<details><summary>Ver informe completo y errores</summary><p data-study-report class="ee-study-report"></p></details>
-<div class="ee-study-actions"><button type="button" data-study-copy class="primary aula-button">Copiar contexto para continuar</button><a href="#bitacoraPanel">Abrir mi bitácora →</a></div>
-<p class="muted" data-study-status role="status" aria-live="polite"></p>
-<p class="muted">Informe privado de tu bitácora. No se suma a las notas de exámenes de la academia.</p>
-</section>
-<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Actividad y estadísticas</span><span class="profile-disclosure-sub">Totales, últimos 7 y 30 días</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel ee-learning-overview" aria-labelledby="learningOverviewTitle"><span class="section-kicker">TODO TU APRENDIZAJE</span><h2 id="learningOverviewTitle">Mi progreso en un vistazo</h2><p class="muted">Lecturas, exámenes y actividades en un mismo lugar.</p><div class="stats"><div class="stat"><strong id="learningReads">—</strong><span>Lecturas completadas</span></div><div class="stat"><strong id="learningExams">—</strong><span>Exámenes realizados</span></div><div class="stat"><strong id="learningActivities">—</strong><span>Actividades entregadas</span></div><div class="stat"><strong id="learningErrors">—</strong><span>Errores por repasar</span></div></div><p class="muted" id="learningStatus" role="status" aria-live="polite">Consultando tu progreso…</p><p><a class="back" href="practicar.html#cuaderno-fallos">✎ Repasar todos mis errores →</a> · <a class="back" href="actividades.html">Practicar actividades →</a></p>
-<hr style="border:0;border-top:1px solid #e3ebf6;margin:16px 0">
-<h3 id="recentStudyTitle" style="font-size:1rem;color:#1e426e;margin:0 0 8px">Cómo voy últimamente</h3>
-<p class="muted">Compara tu actividad reciente por periodos.</p>
-<div class="stats ee-recent-stats" id="recentStudyPanel">
-<div class="stat"><strong id="recentExam7">—</strong><span>Exámenes · 7 días</span></div>
-<div class="stat"><strong id="recentExam30">—</strong><span>Exámenes · 30 días</span></div>
-<div class="stat"><strong id="recentAverage30">—</strong><span>Nota media · 30 días</span></div>
-<div class="stat"><strong id="recentActivities30">—</strong><span>Actividades · 30 días</span></div>
-</div><p class="muted" id="recentStudyStatus" role="status" aria-live="polite">Consultando los resultados recientes…</p>
-<hr style="border:0;border-top:1px solid #e3ebf6;margin:16px 0">
-<h3>Mis actividades recientes</h3><div id="learningActivityHistory" class="list"></div></section></details>
-<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Mis favoritos</span><span class="profile-disclosure-sub">Artículos y unidades guardados</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel ee-favorites-panel" id="favoritesPanel" aria-labelledby="favoritesTitle">
-<p class="section-kicker">MI BIBLIOTECA PERSONAL</p><h2 id="favoritesTitle">Mis favoritos <span id="favoritesCount" class="ee-favorites-count">0</span></h2>
-<p class="muted">Las unidades y los artículos que guardes son privados y estarán disponibles al iniciar sesión desde cualquier dispositivo.</p>
-<p class="muted" id="favoritesStatus" role="status" aria-live="polite">Consultando tus recursos guardados…</p>
-<div class="list" id="favoritesList"></div>
-</section></details>
+<div class="profile-group-heading"><h2>Inicio</h2><p class="muted">Tu próxima sesión y los temas que debes reforzar.</p></div>
 <section class="panel ee-home-panel" id="learningHome" aria-labelledby="learningHomeTitle">
 <p class="section-kicker">MI ESPACIO DE ESTUDIO</p>
-<h2 id="learningHomeTitle">Mi panel de aprendizaje</h2>
+<h2 id="learningHomeTitle">Continúa donde lo dejaste</h2>
 <p class="muted" id="learningHomeGreeting">Tus avances y próximos pasos en un solo lugar.</p>
 <div class="ee-home-next">
  <div><strong id="homeNextTitle">Tu próxima unidad</strong><p id="homeNextDescription" class="muted">Buscando dónde continuar en el curso…</p></div>
  <a href="/curso.html#unidad-01" id="homeContinue" class="primary">Continuar curso →</a>
 </div>
-<p class="ee-home-goal"><a href="#weeklyGoalPanel" id="homeWeeklyGoal">Configurar mi objetivo semanal →</a></p></section>
-<details open class="profile-disclosure"><summary><span class="profile-disclosure-title">Mi objetivo semanal</span><span class="profile-disclosure-sub">Configurar y consultar la meta</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel ee-goal-panel" id="weeklyGoalPanel" aria-labelledby="weeklyGoalTitle">
-<p class="section-kicker">MIS OBJETIVOS</p><h2 id="weeklyGoalTitle">Mi objetivo de esta semana</h2>
-<p class="muted">Elige una meta realista. Se calcula con tus unidades completadas, exámenes realizados o actividades entregadas desde el lunes.</p>
-<form id="weeklyGoalForm" class="ee-goal-form">
- <div><label for="weeklyGoalType">Quiero completar</label><select id="weeklyGoalType" required>
- <option value="unidades">Unidades del curso</option><option value="examenes">Exámenes</option><option value="actividades">Actividades</option>
- </select></div>
- <div><label for="weeklyGoalTarget">Cantidad por semana</label><input type="number" id="weeklyGoalTarget" min="1" max="20" step="1" required value="3"></div>
- <button class="primary" id="weeklyGoalSave" type="submit">Guardar objetivo</button>
-</form>
-<div class="ee-goal-progress" aria-live="polite">
- <div class="ee-goal-summary"><strong id="weeklyGoalScore">—</strong><span id="weeklyGoalLabel">Unidades esta semana</span></div>
- <div class="meter" role="progressbar" id="weeklyGoalMeter" aria-label="Progreso del objetivo semanal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="weeklyGoalBar"></span></div>
+<div class="ee-profile-main-action"><a class="primary" href="/aula-b2.html#today">Empezar mi sesión de hoy →</a></div><p class="ee-home-goal"><a href="#weeklyGoalPanel" id="homeWeeklyGoal">Configurar mi objetivo semanal →</a></p></section>
+<div class="ee-home-stats" aria-label="Resumen de mi aprendizaje">
+<div class="ee-home-stat"><strong id="homeCoursePercent">—</strong><span>Curso B2</span></div>
+<div class="ee-home-stat"><strong id="homeReadingCount">—</strong><span>Lecturas</span></div>
+<div class="ee-home-stat"><strong id="homeExamCount">—</strong><span>Exámenes</span></div>
+<div class="ee-home-stat"><strong id="homeErrorCount">—</strong><span>Errores pendientes</span></div>
 </div>
-<p class="muted" role="status" id="weeklyGoalStatus">Comprobando tu objetivo guardado…</p>
-</section></details>
-<details open class="profile-disclosure"><summary><span class="profile-disclosure-title">Mi racha</span><span class="profile-disclosure-sub">Días seguidos y mejor marca</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel ee-streak" aria-labelledby="streakTitle"><p class="section-kicker">🔥 CONSTANCIA DIARIA</p><h2 id="streakTitle">Tu racha de aprendizaje</h2><div class="stats"><div class="stat"><strong id="streakCurrent">—</strong><span>🔥 Días seguidos</span></div><div class="stat"><strong id="streakBest">—</strong><span>🏆 Mejor racha</span></div><div class="stat"><strong id="streakDays">—</strong><span>📅 Días estudiados</span></div></div><p id="streakMessage" class="muted" role="status">Consultando tu racha...</p><p class="muted">Completa una lectura, un examen o una actividad interactiva para registrar actividad. Un día solo cuenta una vez.</p></section></details>
-<div class="profile-account-toolbar"><button class="profile-signout" type="button" id="signout" hidden>↪ Cerrar sesión</button></div>
-
-
+<div class="ee-profile-focus-grid"><section id="repaso-prioritario" class="panel ee-review-priority" data-review-priority data-priority-preview="5" hidden aria-labelledby="reviewPriorityTitle"><p class="section-kicker">PROFESOR DE ERRORES</p><h2 id="reviewPriorityTitle">Repaso prioritario</h2><p data-priority-status role="status" aria-live="polite" class="muted">Consultando tus errores…</p><details class="ee-priority-rules"><summary>¿Cómo se calcula la prioridad?</summary><p class="muted">Urgente: tres o más fallos pendientes o errores del mismo tema en dos días de práctica con ChatGPT. Prioridad alta: dos fallos. Los errores de examen se retiran al quedar dominados; los de ChatGPT requieren dos días posteriores de práctica sin fallos.</p></details><div data-priority-list></div><button type="button" class="secondary aula-button" data-priority-refresh>Actualizar prioridades</button></section><section id="chatgpt-study" class="panel ee-external-study" data-chatgpt-study hidden aria-labelledby="chatgptStudyTitle">
+<p class="section-kicker">APRENDIZAJE FUERA DE LA ACADEMIA</p><h2 id="chatgptStudyTitle">Mi última sesión con ChatGPT</h2>
+<p data-study-date class="ee-study-date"></p><p data-study-summary></p>
+<details><summary>Mi próxima sesión</summary><p data-study-plan class="ee-study-plan"></p></details>
+<details><summary>Ver informe completo y errores</summary><p data-study-report class="ee-study-report"></p></details>
+<div class="ee-study-actions"><button type="button" data-study-copy class="primary aula-button">Copiar contexto para continuar</button><a href="#bitacoraPanel">Abrir mi bitácora →</a></div>
+<p class="muted" data-study-status role="status" aria-live="polite"></p>
+<p class="muted">Informe privado de tu bitácora. No se suma a las notas de exámenes de la academia.</p>
+</section></div>
+<div class="ee-profile-quick" aria-label="Accesos de estudio"><a href="/aula-b2.html#today"><strong>Mi sesión de hoy</strong><small>Plan diario personalizado</small></a><a href="/curso.html"><strong>Curso B2</strong><small>Unidades y lecciones</small></a><a href="/mi-vocabulario.html"><strong>Vocabulario</strong><small>Tarjetas y repaso</small></a><a href="/practicar.html#cuaderno-fallos"><strong>Mis errores</strong><small>Practicar preguntas falladas</small></a></div>
 </div>
 <div class="profile-tab-panel" id="profile-panel-estudiar" role="tabpanel" aria-labelledby="profile-tab-estudiar" hidden>
-<div class="profile-group-heading"><h2>Estudiar</h2><p class="muted">Herramientas para practicar</p></div>
-<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Curso B2 en detalle</span><span class="profile-disclosure-sub">Unidades realizadas y pendientes</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel" id="courseProgressPanel" aria-labelledby="courseProgressTitle">
+<div class="profile-group-heading"><h2>Estudiar</h2><p class="muted">Tu curso, las destrezas del examen y nuevas prácticas.</p></div>
+<section class="panel ee-profile-practice" aria-labelledby="practiceToolsTitle"><p class="section-kicker">PRÁCTICA POR DESTREZA</p><h2 id="practiceToolsTitle">Elige qué practicar</h2><div class="ee-profile-quick"><a href="/practicar.html"><strong>Use of English</strong><small>Exámenes y gramática</small></a><a href="/articulos.html"><strong>Reading</strong><small>Lecturas y lecciones</small></a><a href="/writings.html"><strong>Writing</strong><small>Redacción y corrección</small></a><a href="/listening-lab.html"><strong>Listening</strong><small>Comprensión auditiva</small></a><a href="/speaking-lab.html"><strong>Speaking</strong><small>Expresión oral</small></a><a href="/aula-b2.html#tutor"><strong>Profesor virtual</strong><small>Resuelve tus dudas</small></a></div></section>
+<details open class="profile-disclosure"><summary><span class="profile-disclosure-title">Curso B2 en detalle</span><span class="profile-disclosure-sub">Unidades realizadas y pendientes</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel" id="courseProgressPanel" aria-labelledby="courseProgressTitle">
 <p class="section-kicker">MI RUTA DE APRENDIZAJE B2</p>
 <h2 id="courseProgressTitle">Mi progreso en el curso</h2>
 <p class="muted">Las unidades que marques como estudiadas se guardan de forma privada en tu cuenta y se sincronizan entre dispositivos.</p>
@@ -248,6 +217,94 @@ permalink: /perfil.html
 <p><a class="primary" href="categorias-repaso.html">Configurar mis categorías →</a> · <a class="back" href="practicar.html#cuaderno-fallos">Ir al cuaderno de fallos →</a></p>
 </section></details>
 <section class="panel ee-reading-pick" aria-labelledby="readingPickTitle"><p class="section-kicker">📖 TU PRÓXIMA LECTURA</p><h2 id="readingPickTitle">Un artículo para ti</h2><p id="readingPickArticle" class="reading-pick-article"></p><p id="readingPickStatus" class="muted" role="status" aria-live="polite">Buscando un artículo que tengas pendiente…</p><div id="readingPickActions" class="reading-pick-actions" hidden><a id="readingPickLink" class="primary" href="#">Leer artículo →</a><button id="readingPickAnother" class="secondary" type="button">Sugerir otro</button><button id="readingPickMark" class="secondary" type="button">Ya lo he leído ✓</button></div></section>
+<details class="profile-disclosure" open><summary><span class="profile-disclosure-title">Exámenes disponibles</span><span class="profile-disclosure-sub">Pruebas pendientes y recomendadas</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel" id="taskExamsPanel" aria-labelledby="taskExamsTitle">
+<p class="section-kicker">EXÁMENES GENERADOS POR TAREAS</p><h2 id="taskExamsTitle">Mis exámenes disponibles</h2>
+<p class="muted">Los exámenes automáticos se guardan en tu perfil y solo están disponibles para tu cuenta.</p>
+<p class="muted" id="taskExamStatus" role="status" aria-live="polite">Cargando tus exámenes…</p>
+<div id="taskExamList" class="list"></div>
+</section></details>
+</div>
+<div class="profile-tab-panel" id="profile-panel-progreso" role="tabpanel" aria-labelledby="profile-tab-progreso" hidden>
+<div class="profile-group-heading"><h2>Mi progreso</h2><p class="muted">Tu evolución, constancia y objetivos.</p></div>
+<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Actividad y estadísticas</span><span class="profile-disclosure-sub">Totales, últimos 7 y 30 días</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel ee-learning-overview" aria-labelledby="learningOverviewTitle"><span class="section-kicker">TODO TU APRENDIZAJE</span><h2 id="learningOverviewTitle">Mi progreso en un vistazo</h2><p class="muted">Lecturas, exámenes y actividades en un mismo lugar.</p><div class="stats"><div class="stat"><strong id="learningReads">—</strong><span>Lecturas completadas</span></div><div class="stat"><strong id="learningExams">—</strong><span>Exámenes realizados</span></div><div class="stat"><strong id="learningActivities">—</strong><span>Actividades entregadas</span></div><div class="stat"><strong id="learningErrors">—</strong><span>Errores por repasar</span></div></div><p class="muted" id="learningStatus" role="status" aria-live="polite">Consultando tu progreso…</p><p><a class="back" href="practicar.html#cuaderno-fallos">✎ Repasar todos mis errores →</a> · <a class="back" href="actividades.html">Practicar actividades →</a></p>
+<hr style="border:0;border-top:1px solid #e3ebf6;margin:16px 0">
+<h3 id="recentStudyTitle" style="font-size:1rem;color:#1e426e;margin:0 0 8px">Cómo voy últimamente</h3>
+<p class="muted">Compara tu actividad reciente por periodos.</p>
+<div class="stats ee-recent-stats" id="recentStudyPanel">
+<div class="stat"><strong id="recentExam7">—</strong><span>Exámenes · 7 días</span></div>
+<div class="stat"><strong id="recentExam30">—</strong><span>Exámenes · 30 días</span></div>
+<div class="stat"><strong id="recentAverage30">—</strong><span>Nota media · 30 días</span></div>
+<div class="stat"><strong id="recentActivities30">—</strong><span>Actividades · 30 días</span></div>
+</div><p class="muted" id="recentStudyStatus" role="status" aria-live="polite">Consultando los resultados recientes…</p>
+<hr style="border:0;border-top:1px solid #e3ebf6;margin:16px 0">
+<h3>Mis actividades recientes</h3><div id="learningActivityHistory" class="list"></div></section></details>
+<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Mi objetivo semanal</span><span class="profile-disclosure-sub">Configurar y consultar la meta</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel ee-goal-panel" id="weeklyGoalPanel" aria-labelledby="weeklyGoalTitle">
+<p class="section-kicker">MIS OBJETIVOS</p><h2 id="weeklyGoalTitle">Mi objetivo de esta semana</h2>
+<p class="muted">Elige una meta realista. Se calcula con tus unidades completadas, exámenes realizados o actividades entregadas desde el lunes.</p>
+<form id="weeklyGoalForm" class="ee-goal-form">
+ <div><label for="weeklyGoalType">Quiero completar</label><select id="weeklyGoalType" required>
+ <option value="unidades">Unidades del curso</option><option value="examenes">Exámenes</option><option value="actividades">Actividades</option>
+ </select></div>
+ <div><label for="weeklyGoalTarget">Cantidad por semana</label><input type="number" id="weeklyGoalTarget" min="1" max="20" step="1" required value="3"></div>
+ <button class="primary" id="weeklyGoalSave" type="submit">Guardar objetivo</button>
+</form>
+<div class="ee-goal-progress" aria-live="polite">
+ <div class="ee-goal-summary"><strong id="weeklyGoalScore">—</strong><span id="weeklyGoalLabel">Unidades esta semana</span></div>
+ <div class="meter" role="progressbar" id="weeklyGoalMeter" aria-label="Progreso del objetivo semanal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="weeklyGoalBar"></span></div>
+</div>
+<p class="muted" role="status" id="weeklyGoalStatus">Comprobando tu objetivo guardado…</p>
+</section></details>
+<details open class="profile-disclosure"><summary><span class="profile-disclosure-title">Mi racha</span><span class="profile-disclosure-sub">Días seguidos y mejor marca</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel ee-streak" aria-labelledby="streakTitle"><p class="section-kicker">🔥 CONSTANCIA DIARIA</p><h2 id="streakTitle">Tu racha de aprendizaje</h2><div class="stats"><div class="stat"><strong id="streakCurrent">—</strong><span>🔥 Días seguidos</span></div><div class="stat"><strong id="streakBest">—</strong><span>🏆 Mejor racha</span></div><div class="stat"><strong id="streakDays">—</strong><span>📅 Días estudiados</span></div></div><p id="streakMessage" class="muted" role="status">Consultando tu racha...</p><p class="muted">Completa una lectura, un examen o una actividad interactiva para registrar actividad. Un día solo cuenta una vez.</p></section></details>
+<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Constancia de los últimos 28 días</span><span class="profile-disclosure-sub">Calendario de actividad</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel" id="learningCalendar"></section></details>
+<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Evolución de mis exámenes</span><span class="profile-disclosure-sub">Notas, fortalezas y temas por corregir</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel" id="learningStrengths"></section></details>
+<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Informe del profesor e historial semanal</span><span class="profile-disclosure-sub">Diagnóstico detallado y seguimiento</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel" aria-labelledby="followupWeekTitle">
+<div class="ee-followup-heading"><div><p class="section-kicker">INFORME SEMANAL</p><h2 id="followupWeekTitle">Tu semana de aprendizaje</h2></div><span class="ee-followup-period">De lunes a domingo</span></div>
+<p class="muted" id="followupStatus" role="status" aria-live="polite">Cargando tus informes semanales…</p>
+<div id="followupSummary" class="ee-followup-total-grid"></div>
+<div id="followupReports" class="ee-followup-reports" aria-live="polite"></div>
+</section></details>
+<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Historial de exámenes</span><span class="profile-disclosure-sub">Notas y resultados guardados</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel"><p class="section-kicker">Mis estadísticas</p><h2>Mis exámenes</h2><p class="muted">Resultados guardados en Supabase con tu cuenta.</p><div class="stats"><div class="stat"><strong id="examCount">0</strong><span>Exámenes realizados</span></div><div class="stat"><strong id="bestScore">—</strong><span>Mejor nota</span></div><div class="stat"><strong id="averageScore">—</strong><span>Nota media</span></div></div><div id="examHistory" class="list"></div><p><a class="back" href="practicar.html">Hacer un examen →</a></p></section></details>
+<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Historial acumulado</span><span class="profile-disclosure-sub">Evolución desde el registro</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel" aria-labelledby="followupHistoryTitle">
+<p class="section-kicker">EVOLUCIÓN ACUMULADA</p><h2 id="followupHistoryTitle">Desde que te registraste</h2>
+<p class="muted">El historial se organizará por semanas consecutivas desde tu fecha de alta. Cada semana conservará el mismo resumen para que puedas detectar tendencias a lo largo de los meses.</p>
+<div class="ee-followup-history"><div><strong>Lo que mejora</strong><span>Comparación de resultados y constancia.</span></div><div><strong>Lo que ya dominas</strong><span>Temas que has consolidado con evidencias.</span></div><div><strong>Tu siguiente objetivo</strong><span>Una recomendación concreta para la semana siguiente.</span></div></div>
+</section></details>
+<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Mis logros</span><span class="profile-disclosure-sub">Insignias y constancia personal</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel" id="achievementPanel" aria-labelledby="achievementTitle">
+<p class="section-kicker">MI CONSTANCIA</p><h2 id="achievementTitle">Mis logros personales</h2>
+<p class="muted">Se desbloquean automáticamente con lecturas, exámenes, unidades estudiadas y días consecutivos. No son títulos ni certificaciones oficiales.</p>
+<p class="muted" id="achievementStatus" role="status" aria-live="polite">Calculando tus logros…</p>
+<div id="achievementList" class="ee-achievement-list"></div><p><a href="/constancia-b2.html" id="personalCertificate" class="primary" style="text-decoration:none" hidden>Ver mi constancia personal de estudio →</a></p>
+</section></details>
+</div>
+<div class="profile-tab-panel" id="profile-panel-biblioteca" role="tabpanel" aria-labelledby="profile-tab-biblioteca" hidden>
+<div class="profile-group-heading"><h2>Biblioteca</h2><p class="muted">Tus artículos, favoritos, vocabulario y anotaciones.</p></div>
+<section class="panel reading-library" aria-labelledby="articlesTitle">
+<p class="section-kicker">TU BIBLIOTECA PERSONAL</p><h2 id="articlesTitle">Artículos pendientes de leer</h2>
+<div class="stats" style="margin-bottom:12px"><div class="stat"><strong id="readStat">0</strong><span>Artículos leídos</span></div><div class="stat"><strong id="totalStat">0</strong><span>Artículos disponibles</span></div><div class="stat"><strong id="percentageStat">0%</strong><span>Progreso de lectura</span></div></div>
+<div class="meter" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readMeter"><span id="readBar"></span></div><p class="muted" id="readProgressText" style="margin-bottom:12px">Cargando artículos…</p>
+<h3 id="progressTitle" style="font-size:1rem;color:#1e426e;margin:12px 0 6px">Buscar artículos</h3>
+<p class="muted">Consulta qué has completado, encuentra tu próxima lectura y actualiza su estado cuando quieras.</p>
+<div class="reading-overview" aria-label="Progreso de mis artículos">
+<div class="reading-count read-count"><strong id="readArticlesCount">—</strong><span>✓ Leídos</span></div>
+<div class="reading-count pending-count"><strong id="pendingArticlesCount">—</strong><span>📖 Pendientes de leer</span></div></div>
+<p id="pendingReadHelp" class="muted" role="status" aria-live="polite"></p>
+<div class="reading-library-toolbar">
+<label for="articleSearch">Buscar artículos por título</label>
+<input id="articleSearch" type="search" placeholder="Buscar artículos…" autocomplete="off">
+</div>
+<div class="reading-view-controls" role="tablist" aria-label="Secciones de artículos">
+<button class="reading-view-button" id="pendingArticlesTab" type="button" role="tab" aria-selected="true" aria-controls="articleList">Artículos pendientes</button>
+<button class="reading-view-button" id="readArticlesTab" type="button" role="tab" aria-selected="false" aria-controls="articleList">Artículos leídos</button>
+</div>
+<p id="articleBrowseCount" class="muted" role="status"></p>
+<div id="articleList" class="reading-groups" role="tabpanel" aria-live="polite" aria-labelledby="pendingArticlesTab"></div>
+</section>
+<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Mis favoritos</span><span class="profile-disclosure-sub">Artículos y unidades guardados</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel ee-favorites-panel" id="favoritesPanel" aria-labelledby="favoritesTitle">
+<p class="section-kicker">MI BIBLIOTECA PERSONAL</p><h2 id="favoritesTitle">Mis favoritos <span id="favoritesCount" class="ee-favorites-count">0</span></h2>
+<p class="muted">Las unidades y los artículos que guardes son privados y estarán disponibles al iniciar sesión desde cualquier dispositivo.</p>
+<p class="muted" id="favoritesStatus" role="status" aria-live="polite">Consultando tus recursos guardados…</p>
+<div class="list" id="favoritesList"></div>
+</section></details>
 <details class="profile-disclosure"><summary><span class="profile-disclosure-title">Mi bitácora</span><span class="profile-disclosure-sub">Anotaciones, dudas y vocabulario</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel bitacora-panel" id="bitacoraPanel" aria-labelledby="bitacoraTitle">
 <p class="section-kicker">MI CUADERNO PERSONAL</p>
 <h2 id="bitacoraTitle">📓 Mi bitácora</h2>
@@ -273,66 +330,8 @@ permalink: /perfil.html
 <p><a class="primary" style="display:inline-block;text-decoration:none" href="/mi-vocabulario.html">Abrir mi vocabulario →</a></p>
 </section></details>
 </div>
-<div class="profile-tab-panel" id="profile-panel-progreso" role="tabpanel" aria-labelledby="profile-tab-progreso" hidden>
-<div class="profile-group-heading"><h2>Mi progreso</h2><p class="muted">Resultados, evolución y logros</p></div>
-<div class="ee-home-stats" aria-label="Resumen de mi aprendizaje">
-<div class="ee-home-stat"><strong id="homeCoursePercent">—</strong><span>Curso B2</span></div>
-<div class="ee-home-stat"><strong id="homeReadingCount">—</strong><span>Lecturas</span></div>
-<div class="ee-home-stat"><strong id="homeExamCount">—</strong><span>Exámenes</span></div>
-<div class="ee-home-stat"><strong id="homeErrorCount">—</strong><span>Errores pendientes</span></div>
-</div>
-<section class="panel" aria-labelledby="followupWeekTitle">
-<div class="ee-followup-heading"><div><p class="section-kicker">INFORME SEMANAL</p><h2 id="followupWeekTitle">Tu semana de aprendizaje</h2></div><span class="ee-followup-period">De lunes a domingo</span></div>
-<p class="muted" id="followupStatus" role="status" aria-live="polite">Cargando tus informes semanales…</p>
-<div id="followupSummary" class="ee-followup-total-grid"></div>
-<div id="followupReports" class="ee-followup-reports" aria-live="polite"></div>
-</section>
-<section class="panel" aria-labelledby="followupHistoryTitle">
-<p class="section-kicker">EVOLUCIÓN ACUMULADA</p><h2 id="followupHistoryTitle">Desde que te registraste</h2>
-<p class="muted">El historial se organizará por semanas consecutivas desde tu fecha de alta. Cada semana conservará el mismo resumen para que puedas detectar tendencias a lo largo de los meses.</p>
-<div class="ee-followup-history"><div><strong>Lo que mejora</strong><span>Comparación de resultados y constancia.</span></div><div><strong>Lo que ya dominas</strong><span>Temas que has consolidado con evidencias.</span></div><div><strong>Tu siguiente objetivo</strong><span>Una recomendación concreta para la semana siguiente.</span></div></div>
-</section>
-<section class="panel" id="taskExamsPanel" aria-labelledby="taskExamsTitle">
-<p class="section-kicker">EXÁMENES GENERADOS POR TAREAS</p><h2 id="taskExamsTitle">Mis exámenes disponibles</h2>
-<p class="muted">Los exámenes automáticos se guardan en tu perfil y solo están disponibles para tu cuenta.</p>
-<p class="muted" id="taskExamStatus" role="status" aria-live="polite">Cargando tus exámenes…</p>
-<div id="taskExamList" class="list"></div>
-</section>
-<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Historial de exámenes</span><span class="profile-disclosure-sub">Notas y resultados guardados</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel"><p class="section-kicker">Mis estadísticas</p><h2>Mis exámenes</h2><p class="muted">Resultados guardados en Supabase con tu cuenta.</p><div class="stats"><div class="stat"><strong id="examCount">0</strong><span>Exámenes realizados</span></div><div class="stat"><strong id="bestScore">—</strong><span>Mejor nota</span></div><div class="stat"><strong id="averageScore">—</strong><span>Nota media</span></div></div><div id="examHistory" class="list"></div><p><a class="back" href="practicar.html">Hacer un examen →</a></p></section></details>
-<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Mis logros</span><span class="profile-disclosure-sub">Insignias y constancia personal</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel" id="achievementPanel" aria-labelledby="achievementTitle">
-<p class="section-kicker">MI CONSTANCIA</p><h2 id="achievementTitle">Mis logros personales</h2>
-<p class="muted">Se desbloquean automáticamente con lecturas, exámenes, unidades estudiadas y días consecutivos. No son títulos ni certificaciones oficiales.</p>
-<p class="muted" id="achievementStatus" role="status" aria-live="polite">Calculando tus logros…</p>
-<div id="achievementList" class="ee-achievement-list"></div><p><a href="/constancia-b2.html" id="personalCertificate" class="primary" style="text-decoration:none" hidden>Ver mi constancia personal de estudio →</a></p>
-</section></details>
-</div>
-<div class="profile-tab-panel" id="profile-panel-biblioteca" role="tabpanel" aria-labelledby="profile-tab-biblioteca" hidden>
-<div class="profile-group-heading"><h2>Biblioteca</h2><p class="muted">Primero tus artículos pendientes; después, los que ya has leído</p></div>
-
-<section class="panel reading-library" aria-labelledby="articlesTitle">
-<p class="section-kicker">TU BIBLIOTECA PERSONAL</p><h2 id="articlesTitle">Artículos pendientes de leer</h2>
-<div class="stats" style="margin-bottom:12px"><div class="stat"><strong id="readStat">0</strong><span>Artículos leídos</span></div><div class="stat"><strong id="totalStat">0</strong><span>Artículos disponibles</span></div><div class="stat"><strong id="percentageStat">0%</strong><span>Progreso de lectura</span></div></div>
-<div class="meter" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readMeter"><span id="readBar"></span></div><p class="muted" id="readProgressText" style="margin-bottom:12px">Cargando artículos…</p>
-<h3 id="progressTitle" style="font-size:1rem;color:#1e426e;margin:12px 0 6px">Buscar artículos</h3>
-<p class="muted">Consulta qué has completado, encuentra tu próxima lectura y actualiza su estado cuando quieras.</p>
-<div class="reading-overview" aria-label="Progreso de mis artículos">
-<div class="reading-count read-count"><strong id="readArticlesCount">—</strong><span>✓ Leídos</span></div>
-<div class="reading-count pending-count"><strong id="pendingArticlesCount">—</strong><span>📖 Pendientes de leer</span></div></div>
-<p id="pendingReadHelp" class="muted" role="status" aria-live="polite"></p>
-<div class="reading-library-toolbar">
-<label for="articleSearch">Buscar artículos por título</label>
-<input id="articleSearch" type="search" placeholder="Buscar artículos…" autocomplete="off">
-</div>
-<div class="reading-view-controls" role="tablist" aria-label="Secciones de artículos">
-<button class="reading-view-button" id="pendingArticlesTab" type="button" role="tab" aria-selected="true" aria-controls="articleList">Artículos pendientes</button>
-<button class="reading-view-button" id="readArticlesTab" type="button" role="tab" aria-selected="false" aria-controls="articleList">Artículos leídos</button>
-</div>
-<p id="articleBrowseCount" class="muted" role="status"></p>
-<div id="articleList" class="reading-groups" role="tabpanel" aria-live="polite" aria-labelledby="pendingArticlesTab"></div>
-</section>
-</div>
 <div class="profile-tab-panel" id="profile-panel-cuenta" role="tabpanel" aria-labelledby="profile-tab-cuenta" hidden>
-<div class="profile-group-heading"><h2>Cuenta</h2><p class="muted">Tu perfil, tu comunidad y tus datos</p></div>
+<div class="profile-group-heading"><h2>Cuenta</h2><p class="muted">Configuración personal, comunidad y seguridad.</p></div>
 <section class="panel" aria-labelledby="nameTitle">
 <h2 id="nameTitle">Tu perfil</h2><label for="studentName">Tu nombre</label><div class="form-row"><input id="studentName" type="text" maxlength="50" autocomplete="nickname" placeholder="Escribe tu nombre"><button class="primary" id="saveName">Guardar nombre</button></div>
 <p class="muted" id="greeting" role="status">Introduce tu nombre para personalizar tu espacio.</p>
@@ -342,7 +341,7 @@ permalink: /perfil.html
 <p class="muted">Busca usuarios por su alias público, síguelos y gestiona tus seguidos.</p>
 <p><a class="back" href="comunidad.html">Explorar comunidad →</a></p>
 </section>
-<section class="panel" aria-labelledby="openaiProfileTitle">
+<details class="profile-disclosure"><summary><span class="profile-disclosure-title">Clave personal de OpenAI</span><span class="profile-disclosure-sub">Configurar las herramientas de IA</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel" aria-labelledby="openaiProfileTitle">
  <p class="section-kicker">HERRAMIENTAS OPCIONALES</p>
  <h2 id="openaiProfileTitle">Clave personal de OpenAI</h2>
  <p class="muted">Introduce tu clave API personal aquí mismo. Se valida y guarda cifrada en el servidor, vinculada a tu cuenta de Easy English, hasta que la sustituyas o elimines. No se almacena en este navegador.</p>
@@ -359,7 +358,7 @@ permalink: /perfil.html
  <p class="muted">Tu clave permanecerá guardada hasta que la sustituyas o elimines. Nunca se vuelve a mostrar completa. Tu consumo se factura en tu propia cuenta de OpenAI. Puedes obtener o revocar tu clave en <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI API Keys</a>.</p>
  <p class="muted">Con tu clave personal guardada podrás corregir Writing con IA y crear un plan personalizado B2. Las herramientas solicitan consentimiento antes de enviar datos a OpenAI.</p>
  <div class="form-row"><a class="primary" href="/aula-b2.html#plan">📅 Crear mi planificación B2 con IA →</a><a class="primary" href="/writings.html#editor">✍️ Corregir Writing con IA →</a></div>
-</section>
+</section></details>
 <details class="profile-disclosure"><summary><span class="profile-disclosure-title">Datos y seguridad</span><span class="profile-disclosure-sub">Exportar, reiniciar o eliminar</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel account-danger" id="accountActions" hidden aria-labelledby="deleteAccountTitle"><span class="section-kicker">SEGURIDAD DE LA CUENTA</span><h2 id="deleteAccountTitle">Mis datos y seguridad</h2><p class="muted">Descarga una copia de tu historial de aprendizaje, reinicia tu perfil o elimina tu cuenta y sus datos asociados.</p>
 <div style="padding:14px;background:#f8faff;border:1px solid #d9e4f4;border-radius:12px;margin-bottom:14px">
 <h3 style="font-size:.95rem;color:#1e426e;margin:0 0 6px">Reiniciar mi perfil</h3>
@@ -367,6 +366,8 @@ permalink: /perfil.html
 <button class="secondary" id="resetProfile">Reiniciar mi perfil</button>
 </div>
 <div class="account-actions"><button class="secondary" type="button" id="exportAccountData">Descargar mis datos de aprendizaje (JSON)</button><button class="danger-button" type="button" id="showDeleteAccount">Eliminar mi cuenta</button></div><p id="exportAccountStatus" class="muted" role="status" aria-live="polite"></p><div id="deleteAccountPanel" hidden><p class="muted"><strong>Esta acción no se puede deshacer.</strong> Escribe ELIMINAR MI CUENTA para confirmarlo.</p><label for="deleteConfirm">Confirmación</label><input id="deleteConfirm" type="text" autocomplete="off" placeholder="ELIMINAR MI CUENTA"><div class="account-actions"><button class="danger-button" id="confirmDeleteAccount" type="button" disabled>Eliminar definitivamente</button><button class="secondary" id="cancelDeleteAccount" type="button">Cancelar</button></div><p class="muted" id="deleteAccountStatus" role="status"></p></div></section></details>
+<div class="profile-account-toolbar"><button class="profile-signout" type="button" id="signout" hidden>↪ Cerrar sesión</button></div>
+<p class="ee-profile-premium"><a href="/premium.html">Consultar Easy English Premium →</a></p>
 </div>
 </div>
 </main>
@@ -374,7 +375,7 @@ permalink: /perfil.html
 <script src="supabase-config.js?v=20261106-cache-refresh-1"></script>
 <script src="/assets/ee-ai.js?v=20261120-profile-inline-keys" defer></script>
 <script src="/assets/clave-openai.js?v=20261120-profile-inline-keys" defer></script>
-<script src="/assets/review-priority.js?v=20261214-1" defer></script><script src="/assets/external-study.js?v=20261214-1" defer></script><script src="/assets/bitacora.js?v=20261106-cache-refresh-1" defer></script><script src="/assets/perfil.js?v=20261117-task-exams-1"></script>
+<script src="/assets/review-priority.js?v=20261214-profile-2" defer></script><script src="/assets/external-study.js?v=20261214-profile-2" defer></script><script src="/assets/bitacora.js?v=20261106-cache-refresh-1" defer></script><script src="/assets/perfil.js?v=20261117-task-exams-1"></script>
 <script>
 (function(){
   const tabs=[...document.querySelectorAll('[data-profile-tab]')];
@@ -405,7 +406,7 @@ permalink: /perfil.html
     let target;
     try{target=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){return}
     const panel=target&&target.closest('.profile-tab-panel');
-    if(panel){activate(panel.id.replace('profile-panel-',''),false); const disclosure=target.closest('.profile-disclosure'); if(disclosure)disclosure.open=true;}
+    if(panel){activate(panel.id.replace('profile-panel-',''),false); let disclosure=target.closest('details'); while(disclosure){disclosure.open=true;disclosure=disclosure.parentElement?.closest('details')}}
   }
   window.addEventListener('hashchange',revealHash);
   document.addEventListener('click',event=>{

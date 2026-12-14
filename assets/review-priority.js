@@ -112,15 +112,20 @@ function draw(data){
  list.replaceChildren();
  const urgent=data.rows.filter(r=>r.priority==='urgent').length;
  status.textContent=(urgent?urgent+' temas para repasar urgentemente. ':data.rows.length?'Tienes temas pendientes de consolidar. ':'No hay errores pendientes vinculados a un tema. ')+(data.partial?'Algunas fuentes no se pudieron consultar.':'');
- for(const r of data.rows){
+ const limit=Number(panel.dataset.priorityPreview)||data.rows.length;
+ const ordered=[...data.rows].sort((a,b)=>({urgent:0,high:1,review:2}[a.priority]-({urgent:0,high:1,review:2}[b.priority]))||b.total-a.total);
+ const more=el('details',null,'ee-priority-more');
+ if(ordered.length>limit)more.append(el('summary','Ver los '+(ordered.length-limit)+' temas restantes'));
+ for(const [index,r] of ordered.entries()){
   const row=el('article',null,'ee-priority-row'),heading=el('div',null,'ee-priority-heading');
   const label=r.priority==='urgent'?'Repasar urgentemente':r.priority==='high'?'Prioridad alta':'Repasar';
   heading.append(el('strong',r.label),el('span',label,'ee-priority-tag '+r.priority));
   row.append(heading,el('p',r.total+' fallos acumulados pendientes · '+r.native+' academia · '+r.external+' ChatGPT','muted'));
   if(r.slug){const link=el('a','Repasar artículo →');link.href='/leer.html?slug='+encodeURIComponent(r.slug);row.append(link)}
   else{const link=el('a','Buscar el tema en Easy English →');link.href='/index.html#buscador';row.append(link)}
-  list.append(row);
+  (index<limit?list:more).append(row);
  }
+ if(ordered.length>limit)list.append(more);
  panel.hidden=false;
 }
 async function load(){
