@@ -1,0 +1,10 @@
+.ee-unified-article .ee-reader-dictionary{border:1px solid var(--ee-line);background:var(--ee-bg);border-radius:16px;padding:clamp(14px,3vw,24px);margin:16px 0 24px;min-width:0}
+.ee-unified-article .ee-reader-dictionary h2{margin:0 0 8px;font-size:clamp(21px,3vw,26px)}
+.ee-unified-article .ee-reader-dictionary p{font-size:14px;color:var(--ee-muted);margin:8px 0}
+.ee-unified-article .ee-reader-dictionary label{display:block;font-weight:700;margin:8px 0}
+.ee-unified-article .ee-dict-row{display:flex;gap:8px;flex-wrap:wrap}
+.ee-unified-article .ee-dict-row input{flex:1 1 180px;min-width:0}
+.ee-unified-article .ee-reader-dictionary input,.ee-unified-article .ee-reader-dictionary textarea{box-sizing:border-box;max-width:100%;width:100%;min-height:44px}
+.ee-unified-article .ee-reader-dictionary button{min-height:44px}
+.ee-unified-article .ee-dict-details a{display:inline-block;margin:12px}
+.ee-unified-article .ee-dict-details[hidden]{display:none!important}

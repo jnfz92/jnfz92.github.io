@@ -339,6 +339,7 @@ permalink: /leer.html
     if([...targetHead.querySelectorAll('link[rel="stylesheet"]')].some(l=>new URL(l.href,location.href).pathname===path.split('?')[0]))return;
     const link=document.createElement('link');link.rel='stylesheet';link.href=path;targetHead.append(link);
   }
+  stylesheet('/assets/article-dictionary.css?v=20261214-1');
   stylesheet('/assets/article-unified.css?v=20261108-article-layout-fix-1');
   stylesheet('/assets/comentarios-articulos.css?v=20261030-unified-blue-2');
   stylesheet('/assets/navigation-optimized.css?v=20261101-menu-6');
@@ -377,6 +378,10 @@ permalink: /leer.html
   // Favoritos sincronizados con la cuenta de Supabase.
   const liveArticleMain=document.querySelector('body > main:not(.loader)');
   if(liveArticleMain){
+    const dictionaryScript=document.createElement('script');
+    dictionaryScript.src='/assets/article-dictionary.js?v=20261214-1';
+    dictionaryScript.onload=()=>window.eeArticleDictionary?.mount(liveArticleMain,client,resolveSlug(slug));
+    document.head.append(dictionaryScript);
     const favoriteBar=document.createElement('div');
     favoriteBar.className='ee-article-favorite-bar';
     favoriteBar.style.cssText='display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 24px;padding:13px 16px;border:1px solid #d6e3f6;border-radius:14px;background:#f5f8ff';
