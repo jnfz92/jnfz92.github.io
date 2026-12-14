@@ -37,7 +37,7 @@ permalink: /aula-b2.html
 .aula-ai-day li{margin:7px 0;font-size:14px;line-height:1.55}
 .aula-ai-day a{color:#1d5db9;font-weight:750}
 </style>
-</head><body class="ee-site ee-aula">
+<link rel="stylesheet" href="/assets/external-study.css?v=20261214-1"></head><body class="ee-site ee-aula">
 {% include header.html %}
 <section id="aulaAccessGate" class="aula-wrap aula-access-gate" role="status" aria-live="polite">
  <div class="aula-access-message">
@@ -73,6 +73,15 @@ permalink: /aula-b2.html
 <div class="aula-actions"><a id="todayStart" class="aula-button" href="#today" hidden>Empezar mi sesión →</a><button type="button" id="todayRefresh" class="aula-button secondary" disabled>Actualizar sesión</button></div>
 <p class="aula-tiny">Marca cada tarea cuando la termines. El tiempo es orientativo; cambiar la duración de hoy no modifica tu plan semanal.</p>
 <p id="todayMessage" class="aula-tiny" role="status" aria-live="polite"></p>
+</section>
+<section id="chatgpt-study" class="aula-card ee-external-study" data-chatgpt-study hidden aria-labelledby="chatgptStudyTitle">
+<p class="aula-kicker">APRENDIZAJE FUERA DE LA ACADEMIA</p><h2 id="chatgptStudyTitle">Mi última sesión con ChatGPT</h2>
+<p data-study-date class="ee-study-date"></p><p data-study-summary></p>
+<h3>Próximo repaso</h3><p data-study-plan class="ee-study-plan"></p>
+<details><summary>Ver informe completo y errores</summary><p data-study-report class="ee-study-report"></p></details>
+<div class="ee-study-actions"><button type="button" data-study-copy class="primary aula-button">Copiar contexto para continuar</button><a href="/perfil.html#chatgpt-study">Ver en mi perfil →</a></div>
+<p class="muted" data-study-status role="status" aria-live="polite"></p>
+<p class="muted">Informe privado de tu bitácora. No se suma a las notas de exámenes de la academia.</p>
 </section>
 <section id="tutor" class="aula-card" aria-labelledby="tutorTitle"><span class="aula-kicker">TU PROFESOR VIRTUAL</span><h2 id="tutorTitle">Pregunta a Easy English</h2><p class="aula-sub">Resuelve dudas de gramática, vocabulario y Cambridge B2. El profesor consulta artículos públicos de la academia y distingue las explicaciones generales.</p><form id="tutorForm"><label for="tutorQuestion">Tu pregunta</label><textarea id="tutorQuestion" rows="3" maxlength="800" required placeholder="¿Cuándo se usa present perfect?"></textarea><label class="aula-check"><input id="tutorConsent" type="checkbox" required> Autorizo enviar mi pregunta y fragmentos de artículos públicos a OpenAI usando mi clave API, con posibles costes.</label><div class="aula-actions"><button id="tutorSend" class="aula-button" type="submit">Preguntar</button><a href="/clave-openai.html?next=%2Faula-b2.html%23tutor">Configurar mi clave →</a></div></form><p id="tutorStatus" role="status" aria-live="polite"></p><div id="tutorAnswer" class="aula-results" aria-live="polite"></div></section>
 <section id="cambridge-progress" class="aula-card" aria-labelledby="cambridgeProgressTitle"><span class="aula-kicker">MI EVOLUCIÓN</span><h2 id="cambridgeProgressTitle">Mi camino hacia Cambridge B2</h2><p class="aula-sub">Resultados de prácticas guardadas, no equivalentes a la nota oficial de Cambridge. Sin evidencia suficiente no se asigna una puntuación.</p><div id="cambridgeCourse" class="aula-tiny"></div><div id="cambridgeSkills" class="aula-tasks"></div><p id="cambridgeNext" class="aula-sub" role="status">Cargando tu progreso…</p><button id="cambridgeReload" type="button" class="aula-button secondary">Actualizar progreso</button></section>
@@ -183,6 +192,7 @@ permalink: /aula-b2.html
 <script src="/assets/aula-b2.js?v=20261101-aula-2" defer></script>
 <script src="/assets/aula-diagnostico.js?v=20261101-aula-2" defer></script>
 <script src="/assets/aula-plan.js?v=20261214-today-1" defer></script>
+<script src="/assets/external-study.js?v=20261214-1" defer></script>
 <script src="/assets/aula-sesion.js?v=20261214-personal-2" defer></script>
 <script src="/assets/aula-cambridge-progress.js?v=20261214-1" defer></script>
 <script src="/assets/aula-repaso.js?v=20261101-aula-2" defer></script>

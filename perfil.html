@@ -109,7 +109,7 @@ permalink: /perfil.html
 .ee-followup-empty p{max-width:650px;margin:0 auto;color:#61738e;font-size:14px;line-height:1.6}
 @media(max-width:650px){.ee-followup-principles,.ee-followup-history{grid-template-columns:1fr}.ee-followup-heading{align-items:flex-start}}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/external-study.css?v=20261214-1"></head>
 <body class="ee-site ee-profile">
 {% include header.html %}<main class="container">
 <section class="hero"><span class="eyebrow">✦ TU ESPACIO DE APRENDIZAJE</span><h1>Mi espacio de aprendizaje</h1><p class="intro">Tu curso, tus objetivos y tus avances, sin distracciones.</p><div class="hero-actions"><a href="/aula-b2.html">📅 Mi sesión de hoy ↗</a><a href="/premium.html">✦ Easy English Premium ↗</a><a href="/mi-vocabulario.html">🧠 Mi vocabulario ↗</a><a href="practicar.html">✎ Hacer un examen ↗</a><a href="practicar.html#cuaderno-fallos">📘 Mi cuaderno de errores ↗</a><a href="#articlesTitle" id="continueLink" hidden>📚 Continuar aprendiendo ↓</a></div></section>
@@ -169,6 +169,15 @@ permalink: /perfil.html
 </nav>
 <div class="profile-tab-panel" id="profile-panel-inicio" role="tabpanel" aria-labelledby="profile-tab-inicio" >
 <div class="profile-group-heading"><h2>Inicio</h2><p class="muted">Tu punto de partida</p></div>
+<section id="chatgpt-study" class="panel ee-external-study" data-chatgpt-study hidden aria-labelledby="chatgptStudyTitle">
+<p class="section-kicker">APRENDIZAJE FUERA DE LA ACADEMIA</p><h2 id="chatgptStudyTitle">Mi última sesión con ChatGPT</h2>
+<p data-study-date class="ee-study-date"></p><p data-study-summary></p>
+<h3>Próximo repaso</h3><p data-study-plan class="ee-study-plan"></p>
+<details><summary>Ver informe completo y errores</summary><p data-study-report class="ee-study-report"></p></details>
+<div class="ee-study-actions"><button type="button" data-study-copy class="primary aula-button">Copiar contexto para continuar</button><a href="#bitacoraPanel">Abrir mi bitácora →</a></div>
+<p class="muted" data-study-status role="status" aria-live="polite"></p>
+<p class="muted">Informe privado de tu bitácora. No se suma a las notas de exámenes de la academia.</p>
+</section>
 <details class="profile-disclosure"><summary><span class="profile-disclosure-title">Actividad y estadísticas</span><span class="profile-disclosure-sub">Totales, últimos 7 y 30 días</span><span class="profile-disclosure-chevron" aria-hidden="true">⌄</span></summary><section class="panel ee-learning-overview" aria-labelledby="learningOverviewTitle"><span class="section-kicker">TODO TU APRENDIZAJE</span><h2 id="learningOverviewTitle">Mi progreso en un vistazo</h2><p class="muted">Lecturas, exámenes y actividades en un mismo lugar.</p><div class="stats"><div class="stat"><strong id="learningReads">—</strong><span>Lecturas completadas</span></div><div class="stat"><strong id="learningExams">—</strong><span>Exámenes realizados</span></div><div class="stat"><strong id="learningActivities">—</strong><span>Actividades entregadas</span></div><div class="stat"><strong id="learningErrors">—</strong><span>Errores por repasar</span></div></div><p class="muted" id="learningStatus" role="status" aria-live="polite">Consultando tu progreso…</p><p><a class="back" href="practicar.html#cuaderno-fallos">✎ Repasar todos mis errores →</a> · <a class="back" href="actividades.html">Practicar actividades →</a></p>
 <hr style="border:0;border-top:1px solid #e3ebf6;margin:16px 0">
 <h3 id="recentStudyTitle" style="font-size:1rem;color:#1e426e;margin:0 0 8px">Cómo voy últimamente</h3>
@@ -364,7 +373,7 @@ permalink: /perfil.html
 <script src="supabase-config.js?v=20261106-cache-refresh-1"></script>
 <script src="/assets/ee-ai.js?v=20261120-profile-inline-keys" defer></script>
 <script src="/assets/clave-openai.js?v=20261120-profile-inline-keys" defer></script>
-<script src="/assets/bitacora.js?v=20261106-cache-refresh-1" defer></script><script src="/assets/perfil.js?v=20261117-task-exams-1"></script>
+<script src="/assets/external-study.js?v=20261214-1" defer></script><script src="/assets/bitacora.js?v=20261106-cache-refresh-1" defer></script><script src="/assets/perfil.js?v=20261117-task-exams-1"></script>
 <script>
 (function(){
   const tabs=[...document.querySelectorAll('[data-profile-tab]')];
