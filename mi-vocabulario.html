@@ -15,7 +15,8 @@ permalink: /mi-vocabulario.html
 <script src="/assets/navigation.js?v=20261030-menu-blue-4" defer></script>
 <link rel="stylesheet" href="/assets/ee-pronunciation.css?v=20261214-1">
 <script src="/assets/ee-pronunciation.js?v=20261214-1" defer></script>
-<script src="/assets/mi-vocabulario.js?v=20261214-voice-1" defer></script>
+<script src="/assets/vocab-daily.js?v=20261214-1" defer></script>
+<script src="/assets/mi-vocabulario.js?v=20261214-daily-1" defer></script>
 </head><body class="ee-site ee-vocabulario">{% include header.html %}
 <main class="container">
 <section class="hero ee-vocab-hero"><div class="hero-copy"><span class="eyebrow">✦ Easy English · Repaso inteligente</span>
@@ -36,7 +37,7 @@ permalink: /mi-vocabulario.html
  </div>
 </section>
 <section id="vocab-app" hidden>
-<div class="ee-section-heading"><div><span class="eyebrow">Tu sesión</span><h2>Repaso de hoy</h2></div></div>
+<div class="ee-section-heading"><div><span class="eyebrow">Tu sesión</span><h2>Repaso de hoy</h2><p id="vocab-day"></p></div></div>
 <div class="ee-vocab-stats" aria-live="polite"><div><strong id="vocab-due">0</strong><span>Pendientes</span></div><div><strong id="vocab-new">0</strong><span>Nuevas disponibles hoy</span></div><div><strong id="vocab-learned">0</strong><span>En aprendizaje</span></div></div>
 <details class="ee-vocab-settings"><summary>⚙ Configurar mi repaso</summary>
 <form id="vocab-settings-form">
@@ -50,7 +51,7 @@ permalink: /mi-vocabulario.html
 <label for="vocab-priority">Nivel prioritario</label><select id="vocab-priority"><option>A1</option><option>A2</option><option>B1</option><option selected>B2</option><option>C1</option></select>
 <label for="vocab-direction">Sentido de traducción</label><select id="vocab-direction"><option value="en-es">Inglés → Español</option><option value="es-en">Español → Inglés</option><option value="mixed">Alternar ambos</option></select>
 <button type="submit">Guardar preferencias</button></form></details>
-<p>Tarjetas guardadas desde tus lecturas: <strong id="vocab-personal-count">0</strong>. Se incluyen en tu repaso cuando corresponde.</p><div class="ee-vocab-actions"><button id="vocab-start" type="button">Comenzar repaso</button><button id="vocab-reload" type="button" class="ee-vocab-secondary">Actualizar sesión</button></div>
+<p><strong id="vocab-daily-count">0</strong> tarjetas del diccionario para practicar hoy. La selección cambia cada día; estas tarjetas extra no modifican tus intervalos de repaso ni se añaden automáticamente a tu vocabulario personal.</p><p>Tarjetas guardadas desde tus lecturas: <strong id="vocab-personal-count">0</strong>. Se incluyen en tu repaso cuando corresponde.</p><div class="ee-vocab-actions"><button id="vocab-start" type="button">Comenzar repaso</button><button id="vocab-reload" type="button" class="ee-vocab-secondary">Actualizar sesión</button></div>
 <section id="vocab-card" class="ee-vocab-card" aria-live="polite" hidden>
 <div class="ee-vocab-card-meta"><span id="vocab-position"></span><span id="vocab-level"></span></div>
 <p class="ee-vocab-question">¿Cómo se traduce?</p><h2 id="vocab-front"></h2>
