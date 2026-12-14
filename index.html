@@ -36,6 +36,10 @@
 .ee-apk-showcase-download[data-install-pwa]:disabled{opacity:.7;cursor:default}
 #descargar-app{scroll-margin-top:95px}
 </style>
+<link rel="stylesheet" href="/assets/home-vocabulary.css?v=20261214-1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+<script src="/supabase-config.js" defer></script>
+<script src="/assets/home-vocabulary.js?v=20261214-1" defer></script>
 </head>
 <body class="ee-site ee-home ee-marketing">
 {% include header.html %}
@@ -83,6 +87,18 @@
        <div class="ee-preview-footer"><span class="ee-preview-dot"></span> Vista ilustrativa del programa, no un progreso real</div>
      </div>
    </div>
+ </section>
+ <section class="ee-home-vocab" aria-labelledby="homeVocabHeading">
+   <span class="ee-mini-kicker">Diccionario de Easy English</span>
+   <h2 id="homeVocabHeading">Busca cualquier palabra o expresión.</h2>
+   <p>Consulta el vocabulario de la academia en inglés o español, con traducciones y ejemplos.</p>
+   <label for="homeVocabSearch">Palabra o expresión</label>
+   <input id="homeVocabSearch" type="search" placeholder="Ej.: get up, levantarse, phrasal verb…" autocomplete="off" aria-describedby="homeVocabStatus">
+   <p id="homeVocabStatus" role="status" aria-live="polite">Cargando vocabulario…</p>
+   <ul id="homeVocabResults" class="ee-home-vocab-results" aria-label="Resultados de vocabulario"></ul>
+   <p id="homeVocabAccount" hidden><a href="/login.html">Inicia sesión</a> para buscar también en las tarjetas de repaso.</p>
+   <a class="ee-inline-link" href="/vocabulario.html">Ver vocabulario completo →</a>
+   <noscript><p>Activa JavaScript para buscar el vocabulario.</p></noscript>
  </section>
  <section class="ee-home-continue" aria-labelledby="continueHeading">
   <div><span class="ee-mini-kicker">TU PRÓXIMO PASO</span>
