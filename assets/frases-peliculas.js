@@ -68,7 +68,9 @@ async function loadRows(){
   movies.forEach(([slug,title])=>{const option=document.createElement('option');option.value=slug;option.textContent=title;els.movie.append(option)});
   addOptions(els.tense,tenses,'Todos los tiempos verbales');
   // Abrir la biblioteca directamente en la película que estamos estudiando.
-  els.movie.value=movies.some(([slug])=>slug===DEFAULT_MOVIE_SLUG)?DEFAULT_MOVIE_SLUG:(movies[0]?.[0]||'all');
+  const requested=new URLSearchParams(location.search),requestedMovie=requested.get('movie');
+  els.movie.value=requestedMovie&&movies.some(([slug])=>slug===requestedMovie)?requestedMovie:movies.some(([slug])=>slug===DEFAULT_MOVIE_SLUG)?DEFAULT_MOVIE_SLUG:(movies[0]?.[0]||'all');
+  if(requested.has('q'))els.search.value=requested.get('q');
   els.phraseCount.textContent=rows.length.toLocaleString('es-ES');
   els.movieCount.textContent=movies.length.toLocaleString('es-ES');
   els.tenseCount.textContent=tenses.length.toLocaleString('es-ES');

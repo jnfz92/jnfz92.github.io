@@ -12,3 +12,10 @@
 .ee-home .ee-home-vocab-results .vocab-meta{font-size:13px;color:var(--ee-muted)}
 .ee-home .ee-home-vocab-results .vocab-example{font-style:italic;color:var(--ee-muted)}
 .ee-home .ee-home-vocab-results a{display:inline-block;margin-top:8px;font-size:14px;font-weight:700}
+
+.ee-home .ee-home-vocab select{max-width:100%;min-height:44px;width:min(100%,340px)}
+.ee-home .ee-home-vocab-results{grid-template-columns:minmax(0,1fr)}
+.ee-home .ee-home-vocab-results li{padding:16px 18px}
+.ee-home .ee-home-vocab-results h3 a{font-size:inherit;margin:0}
+.ee-home .ee-home-vocab-results mark{background:var(--ee-lime);color:var(--ee-ink);border-radius:3px}
+.ee-home #homeSearchMore{margin:8px 0 14px}

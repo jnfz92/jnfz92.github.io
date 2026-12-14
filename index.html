@@ -36,10 +36,10 @@
 .ee-apk-showcase-download[data-install-pwa]:disabled{opacity:.7;cursor:default}
 #descargar-app{scroll-margin-top:95px}
 </style>
-<link rel="stylesheet" href="/assets/home-vocabulary.css?v=20261214-1">
+<link rel="stylesheet" href="/assets/home-vocabulary.css?v=20261214-2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
 <script src="/supabase-config.js" defer></script>
-<script src="/assets/home-vocabulary.js?v=20261214-1" defer></script>
+<script src="/assets/home-vocabulary.js?v=20261214-2" defer></script>
 </head>
 <body class="ee-site ee-home ee-marketing">
 {% include header.html %}
@@ -89,14 +89,17 @@
    </div>
  </section>
  <section class="ee-home-vocab" aria-labelledby="homeVocabHeading">
-   <span class="ee-mini-kicker">Diccionario de Easy English</span>
-   <h2 id="homeVocabHeading">Busca cualquier palabra o expresión.</h2>
-   <p>Consulta el vocabulario de la academia en inglés o español, con traducciones y ejemplos.</p>
+   <span class="ee-mini-kicker">Buscador global · Easy English</span>
+   <h2 id="homeVocabHeading">Busca en todo Easy English.</h2>
+   <p>Encuentra palabras, traducciones, artículos, unidades B2, ejercicios y frases de películas en inglés o español.</p>
    <label for="homeVocabSearch">Palabra o expresión</label>
-   <input id="homeVocabSearch" type="search" placeholder="Ej.: get up, levantarse, phrasal verb…" autocomplete="off" aria-describedby="homeVocabStatus">
-   <p id="homeVocabStatus" role="status" aria-live="polite">Cargando vocabulario…</p>
-   <ul id="homeVocabResults" class="ee-home-vocab-results" aria-label="Resultados de vocabulario"></ul>
-   <p id="homeVocabAccount" hidden><a href="/login.html">Inicia sesión</a> para buscar también en las tarjetas de repaso.</p>
+   <input id="homeVocabSearch" type="search" placeholder="Ej.: pick up, essay, viajar, present perfect…" autocomplete="off" aria-describedby="homeVocabStatus">
+   <label for="homeSearchType">Buscar en</label>
+   <select id="homeSearchType"><option value="all">Todo Easy English</option><option value="word">Vocabulario</option><option value="article">Artículos y lecciones</option><option value="resource">Curso y recursos</option><option value="movie">Frases de películas</option></select>
+   <p id="homeVocabStatus" role="status" aria-live="polite">Escribe al menos dos caracteres para buscar.</p>
+   <ul id="homeVocabResults" class="ee-home-vocab-results" aria-label="Resultados de búsqueda"></ul>
+   <button id="homeSearchMore" type="button" hidden>Mostrar más resultados</button>
+   <p id="homeVocabAccount" hidden><a href="/login.html">Inicia sesión</a> para incluir las tarjetas de repaso y las lecciones a las que tienes acceso.</p>
    <a class="ee-inline-link" href="/vocabulario.html">Ver vocabulario completo →</a>
    <noscript><p>Activa JavaScript para buscar el vocabulario.</p></noscript>
  </section>
