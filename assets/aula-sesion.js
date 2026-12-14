@@ -1,11 +1,11 @@
 /* Plan diario adaptativo. Las marcas siguen usando las claves existentes de Supabase. */
 (function(){
 'use strict';
-function buildSession({next,priority='grammar',budget=40,due=null,errors=null,vocab=null,done=[],weekday=0}){
+function buildSession({next,priority='grammar',budget=40,due=null,errors=null,vocab=null,urgent=null,done=[],weekday=0}){
  const finished=new Set(done);
  const tasks=[
  {key:'unidad',label:next?'Unidad '+next.orden+' · '+next.titulo:'Repasar unidades del curso',url:next?'/curso.html#unidad-'+String(next.orden).padStart(2,'0'):'/curso.html',minutes:15,reason:next?'Continúa desde tu progreso real del curso.':'Consolida los contenidos del temario.'},
- {key:'repaso',label:'Repasar errores',url:due>0?'/practicar.html?repaso=fallos#cuaderno-fallos':'#review',minutes:10,reason:due>0?due+' errores de examen listos para revisar.':errors>0?'Consulta tus errores pendientes.':'Consulta tu cuaderno de errores.'},
+ {key:'repaso',label:urgent?'Repaso urgente · '+urgent.label:'Repasar errores',url:urgent?'#repaso-prioritario':due>0?'/practicar.html?repaso=fallos#cuaderno-fallos':'#review',minutes:10,reason:urgent?urgent.total+' fallos pendientes. Prioriza este tema.':due>0?due+' errores de examen listos para revisar.':errors>0?'Consulta tus errores pendientes.':'Consulta tu cuaderno de errores.'},
  {key:'vocabulario',label:'Repasar vocabulario',url:'/mi-vocabulario.html',minutes:5,reason:vocab>0?vocab+' tarjetas con repaso vencido.':'Aprende o consolida palabras en tus tarjetas.'},
  {key:'reading',label:'Practicar Reading',url:'/articulos.html',minutes:15,reason:'Lee una lección e identifica las ideas principales.'},
  {key:'writing',label:'Practicar Writing',url:'/writings.html#editor',minutes:15,reason:'Redacta o revisa un texto en inglés.'},
@@ -16,7 +16,7 @@ function buildSession({next,priority='grammar',budget=40,due=null,errors=null,vo
  const focus=priority==='grammar'?'unidad':priority==='vocabulary'?'vocabulario':priority;
  const rotation=['reading','writing','listening','speaking'];
  const rotated=rotation.slice(weekday%4).concat(rotation.slice(0,weekday%4));
- const order=[...(due>0||errors>0?['repaso']:[]),...(vocab>0?['vocabulario']:[]),focus,'unidad','vocabulario',...rotated,...(errors===null?['repaso']:[])];
+ const order=[...(urgent||due>0||errors>0?['repaso']:[]),...(vocab>0?['vocabulario']:[]),focus,'unidad','vocabulario',...rotated,...(errors===null?['repaso']:[])];
  const selected=[],seen=new Set();
  let used=0;
  // No ocultar tareas ya marcadas aunque el alumno cambie la duración de hoy.
@@ -36,7 +36,7 @@ function buildSession({next,priority='grammar',budget=40,due=null,errors=null,vo
 if(typeof module!=='undefined'&&module.exports){module.exports={buildSession};return}
 const A=window.EEAula,db=A.db,$=A.$;
 const selector=$('todayMinutes'),refreshButton=$('todayRefresh'),start=$('todayStart');
-let busy=false,loaded=false,loading=false,day='',revision=0,counts={due:null,errors:null,vocab:null};
+let busy=false,loaded=false,loading=false,day='',revision=0,counts={due:null,errors:null,vocab:null,urgent:null};
 let knownUser=null;
 const owner=()=>A.user?.id;
 const current=(ticket,id)=>ticket===revision&&owner()===id;
@@ -52,7 +52,7 @@ function render(){
  const rest=Array.isArray(A.plan?.dias_semana)&&!A.plan.dias_semana.includes(today.getDay());
  const budget=selector.value==='plan'?(rest?10:Number(A.plan?.minutos_dia)||40):Number(selector.value);
  const focus=A.focus();
- const plan=buildSession({next:A.nextUnit(),priority:focus,budget,due:counts.due,errors:counts.errors,vocab:counts.vocab,done:[...A.doneToday],weekday:today.getDay()});
+ const plan=buildSession({next:A.nextUnit(),priority:focus,budget,due:counts.due,errors:counts.errors,vocab:counts.vocab,urgent:counts.urgent,done:[...A.doneToday],weekday:today.getDay()});
  const completed=plan.tasks.filter(t=>t.done).length,pct=plan.tasks.length?Math.round(100*completed/plan.tasks.length):0;
  $('todayTime').textContent=plan.minutes+' min';
  $('todayErrors').textContent=counts.errors===null?'—':String(counts.errors);
@@ -60,6 +60,7 @@ function render(){
  const source=A.plan?.prioridad&&A.plan.prioridad!=='auto'?'Tu plan':A.diagnostic?'Tu diagnóstico':'Ruta recomendada';
  let note=rest?'Hoy es descanso según tu plan. Si quieres, puedes hacer una sesión voluntaria. ':'';
  note+=source+': '+(A.topic[focus]||'Grammar')+'.';
+ if(counts.urgent)note+=' Repaso urgente: '+counts.urgent.label+'.';
  if(counts.due>0)note+=' Prioridad: '+counts.due+' errores de examen con repaso vencido.';
  if(counts.vocab>0)note+=' Hay '+counts.vocab+' tarjetas listas para repasar.';
  if(plan.minutes>budget)note+=' Se conservan las tareas que ya has completado.';
@@ -91,7 +92,7 @@ async function count(query){
 async function load(refreshCourse=false){
  if(loading||busy||!owner())return;
  const id=owner(),ticket=++revision,target=A.dateLocal(),now=new Date().toISOString();
- if(knownUser!==id||day!==target){A.doneToday=new Set();selector.value='plan';loaded=false;counts={due:null,errors:null,vocab:null}}
+ if(knownUser!==id||day!==target){A.doneToday=new Set();selector.value='plan';loaded=false;counts={due:null,errors:null,vocab:null,urgent:null}}
  knownUser=id;day=target;loading=true;render();
  try{
   const jobs=[
@@ -100,13 +101,14 @@ async function load(refreshCourse=false){
    count(db.from('preguntas_falladas').select('pregunta_id',{count:'exact',head:true}).eq('usuario_id',id).eq('dominada',false)),
    count(db.from('actividad_fallos').select('pregunta_id',{count:'exact',head:true}).eq('usuario_id',id).eq('dominada',false)),
    Promise.all([count(db.from('vocabulario_progreso').select('item_id',{count:'exact',head:true}).eq('user_id',id).lte('next_review_at',now)),count(db.from('vocabulario_personal').select('term_key',{count:'exact',head:true}).eq('user_id',id).lte('next_review_at',now))]).then(([a,b])=>a===null||b===null?null:a+b),
-   refreshCourse?db.from('progreso_curso').select('unidad_slug,estado').eq('usuario_id',id):Promise.resolve(null)
+   refreshCourse?db.from('progreso_curso').select('unidad_slug,estado').eq('usuario_id',id):Promise.resolve(null),
+   window.eeReviewPriority?.load(id).catch(()=>null)||Promise.resolve(null)
   ];
-  const [session,due,classic,activities,vocab,progress]=await Promise.all(jobs);
+  const [session,due,classic,activities,vocab,progress,priority]=await Promise.all(jobs);
   if(!current(ticket,id))return;
   if(session.error)throw session.error;
   A.doneToday=new Set((session.data||[]).map(r=>r.tarea));
-  counts={due,errors:classic===null||activities===null?null:classic+activities,vocab};
+  counts={due,errors:classic===null||activities===null?null:classic+activities,vocab,urgent:priority?.rows.find(r=>r.priority==='urgent')||null};
   if(progress&&!progress.error)A.progress=progress.data||[];
   loaded=true;
   A.note('todayMessage',[due,classic,activities,vocab].includes(null)||progress?.error?'Algunos datos no están disponibles. Las recomendaciones son parciales.':'Sesión actualizada. Tus marcas se guardan en tu cuenta.');
@@ -134,7 +136,7 @@ window.addEventListener('ee-aula-ready',()=>load());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&A.ready&&owner())void load(true)});
 if(db)db.auth.onAuthStateChange(event=>{
  if(event==='SIGNED_OUT'){
-  revision++;loaded=false;loading=false;busy=false;knownUser=null;A.doneToday=new Set();counts={due:null,errors:null,vocab:null};A.user=null;
+  revision++;loaded=false;loading=false;busy=false;knownUser=null;A.doneToday=new Set();counts={due:null,errors:null,vocab:null,urgent:null};A.user=null;
   ['todayTime','todayErrors','todayVocab'].forEach(id=>A.note(id,'—'));A.note('todayFocus','Inicia sesión para consultar tu plan.');A.note('todayMessage','');render();
  }
 });

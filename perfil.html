@@ -109,7 +109,7 @@ permalink: /perfil.html
 .ee-followup-empty p{max-width:650px;margin:0 auto;color:#61738e;font-size:14px;line-height:1.6}
 @media(max-width:650px){.ee-followup-principles,.ee-followup-history{grid-template-columns:1fr}.ee-followup-heading{align-items:flex-start}}
 </style>
-<link rel="stylesheet" href="/assets/external-study.css?v=20261214-1"></head>
+<link rel="stylesheet" href="/assets/external-study.css?v=20261214-1"><link rel="stylesheet" href="/assets/review-priority.css?v=20261214-1"></head>
 <body class="ee-site ee-profile">
 {% include header.html %}<main class="container">
 <section class="hero"><span class="eyebrow">✦ TU ESPACIO DE APRENDIZAJE</span><h1>Mi espacio de aprendizaje</h1><p class="intro">Tu curso, tus objetivos y tus avances, sin distracciones.</p><div class="hero-actions"><a href="/aula-b2.html">📅 Mi sesión de hoy ↗</a><a href="/premium.html">✦ Easy English Premium ↗</a><a href="/mi-vocabulario.html">🧠 Mi vocabulario ↗</a><a href="practicar.html">✎ Hacer un examen ↗</a><a href="practicar.html#cuaderno-fallos">📘 Mi cuaderno de errores ↗</a><a href="#articlesTitle" id="continueLink" hidden>📚 Continuar aprendiendo ↓</a></div></section>
@@ -169,6 +169,7 @@ permalink: /perfil.html
 </nav>
 <div class="profile-tab-panel" id="profile-panel-inicio" role="tabpanel" aria-labelledby="profile-tab-inicio" >
 <div class="profile-group-heading"><h2>Inicio</h2><p class="muted">Tu punto de partida</p></div>
+<section id="repaso-prioritario" class="panel ee-review-priority" data-review-priority hidden aria-labelledby="reviewPriorityTitle"><p class="section-kicker">PROFESOR DE ERRORES</p><h2 id="reviewPriorityTitle">Repaso prioritario</h2><p data-priority-status role="status" aria-live="polite" class="muted">Consultando tus errores…</p><p class="muted">Urgente: tres o más fallos pendientes o errores del mismo tema en dos días de práctica con ChatGPT. Prioridad alta: dos fallos. Los errores de examen se retiran al quedar dominados; los de ChatGPT requieren dos días posteriores de práctica sin fallos.</p><div data-priority-list></div><button type="button" class="secondary aula-button" data-priority-refresh>Actualizar prioridades</button></section>
 <section id="chatgpt-study" class="panel ee-external-study" data-chatgpt-study hidden aria-labelledby="chatgptStudyTitle">
 <p class="section-kicker">APRENDIZAJE FUERA DE LA ACADEMIA</p><h2 id="chatgptStudyTitle">Mi última sesión con ChatGPT</h2>
 <p data-study-date class="ee-study-date"></p><p data-study-summary></p>
@@ -373,7 +374,7 @@ permalink: /perfil.html
 <script src="supabase-config.js?v=20261106-cache-refresh-1"></script>
 <script src="/assets/ee-ai.js?v=20261120-profile-inline-keys" defer></script>
 <script src="/assets/clave-openai.js?v=20261120-profile-inline-keys" defer></script>
-<script src="/assets/external-study.js?v=20261214-1" defer></script><script src="/assets/bitacora.js?v=20261106-cache-refresh-1" defer></script><script src="/assets/perfil.js?v=20261117-task-exams-1"></script>
+<script src="/assets/review-priority.js?v=20261214-1" defer></script><script src="/assets/external-study.js?v=20261214-1" defer></script><script src="/assets/bitacora.js?v=20261106-cache-refresh-1" defer></script><script src="/assets/perfil.js?v=20261117-task-exams-1"></script>
 <script>
 (function(){
   const tabs=[...document.querySelectorAll('[data-profile-tab]')];

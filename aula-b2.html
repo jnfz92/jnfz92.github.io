@@ -37,7 +37,7 @@ permalink: /aula-b2.html
 .aula-ai-day li{margin:7px 0;font-size:14px;line-height:1.55}
 .aula-ai-day a{color:#1d5db9;font-weight:750}
 </style>
-<link rel="stylesheet" href="/assets/external-study.css?v=20261214-1"></head><body class="ee-site ee-aula">
+<link rel="stylesheet" href="/assets/external-study.css?v=20261214-1"><link rel="stylesheet" href="/assets/review-priority.css?v=20261214-1"></head><body class="ee-site ee-aula">
 {% include header.html %}
 <section id="aulaAccessGate" class="aula-wrap aula-access-gate" role="status" aria-live="polite">
  <div class="aula-access-message">
@@ -74,6 +74,7 @@ permalink: /aula-b2.html
 <p class="aula-tiny">Marca cada tarea cuando la termines. El tiempo es orientativo; cambiar la duración de hoy no modifica tu plan semanal.</p>
 <p id="todayMessage" class="aula-tiny" role="status" aria-live="polite"></p>
 </section>
+<section id="repaso-prioritario" class="aula-card ee-review-priority" data-review-priority hidden aria-labelledby="reviewPriorityTitle"><p class="aula-kicker">PROFESOR DE ERRORES</p><h2 id="reviewPriorityTitle">Repaso prioritario</h2><p data-priority-status role="status" aria-live="polite" class="muted">Consultando tus errores…</p><p class="muted">Urgente: tres o más fallos pendientes o errores del mismo tema en dos días de práctica con ChatGPT. Prioridad alta: dos fallos. Los errores de examen se retiran al quedar dominados; los de ChatGPT requieren dos días posteriores de práctica sin fallos.</p><div data-priority-list></div><button type="button" class="secondary aula-button" data-priority-refresh>Actualizar prioridades</button></section>
 <section id="chatgpt-study" class="aula-card ee-external-study" data-chatgpt-study hidden aria-labelledby="chatgptStudyTitle">
 <p class="aula-kicker">APRENDIZAJE FUERA DE LA ACADEMIA</p><h2 id="chatgptStudyTitle">Mi última sesión con ChatGPT</h2>
 <p data-study-date class="ee-study-date"></p><p data-study-summary></p>
@@ -193,7 +194,8 @@ permalink: /aula-b2.html
 <script src="/assets/aula-diagnostico.js?v=20261101-aula-2" defer></script>
 <script src="/assets/aula-plan.js?v=20261214-today-1" defer></script>
 <script src="/assets/external-study.js?v=20261214-1" defer></script>
-<script src="/assets/aula-sesion.js?v=20261214-personal-2" defer></script>
+<script src="/assets/review-priority.js?v=20261214-1" defer></script>
+<script src="/assets/aula-sesion.js?v=20261214-priority-1" defer></script>
 <script src="/assets/aula-cambridge-progress.js?v=20261214-1" defer></script>
 <script src="/assets/aula-repaso.js?v=20261101-aula-2" defer></script>
 <script src="/assets/aula-listening.js?v=20261101-aula-2" defer></script>
